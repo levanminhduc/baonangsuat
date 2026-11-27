@@ -25,7 +25,7 @@
                     <label for="presetIsDefault" class="text-sm font-medium text-gray-700 cursor-pointer select-none">Đặt làm mặc định cho ca này</label>
                 </div>
             </div>
-            <div class="form-group" id="presetIsActiveGroup" style="display:none">
+            <div class="form-group hidden" id="presetIsActiveGroup">
                 <div class="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" id="presetIsActive" name="is_active" checked class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary">
                     <label for="presetIsActive" class="text-sm font-medium text-gray-700 cursor-pointer select-none">Đang hoạt động</label>

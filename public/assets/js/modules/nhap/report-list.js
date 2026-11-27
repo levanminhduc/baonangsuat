@@ -102,12 +102,12 @@ export const reportListMethods = {
                 }
             }
             
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:30px;">${message}</td></tr>`;
+            tbody.innerHTML = `<tr><td colspan="6" class="is-empty">${message}</td></tr>`;
             return;
         }
         
         tbody.innerHTML = reports.map(r => `
-            <tr data-id="${escapeHtml(r.id)}" data-line="${escapeHtml(r.ma_line)}" data-ma-hang="${escapeHtml(r.ma_hang)}" data-ngay="${escapeHtml(r.ngay_bao_cao)}" style="cursor: pointer;">
+            <tr data-id="${escapeHtml(r.id)}" data-line="${escapeHtml(r.ma_line)}" data-ma-hang="${escapeHtml(r.ma_hang)}" data-ngay="${escapeHtml(r.ngay_bao_cao)}" class="cursor-pointer">
                 <td>${escapeHtml(r.ngay_bao_cao)}</td>
                 <td>${escapeHtml(r.ma_hang)}</td>
                 <td>${escapeHtml(r.so_lao_dong)}</td>

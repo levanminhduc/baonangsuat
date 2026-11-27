@@ -1,4 +1,4 @@
-<div id="loadingOverlay" class="fixed inset-0 z-[100] bg-gray-900/50 backdrop-blur-sm hidden flex items-center justify-center transition-all duration-300 opacity-0" style="pointer-events: none;">
+<div id="loadingOverlay" class="fixed inset-0 z-[100] bg-gray-900/50 backdrop-blur-sm hidden flex items-center justify-center transition-all duration-300 opacity-0 pointer-events-none">
     <div class="bg-white p-8 rounded-2xl shadow-2xl flex flex-col items-center gap-5 transform scale-95 transition-all duration-300">
         <div class="relative w-16 h-16">
             <div class="absolute inset-0 border-[6px] border-gray-100 rounded-full"></div>

@@ -52,3 +52,10 @@
 - [ ] (nit) Comment tiếng Anh chép nguyên từ import.js cũ — public/assets/js/modules/admin/import-preview.js · F-018 · 2026-11-26
 - [ ] (nit) `date_default_timezone_set` thừa trong navbar — views/partials/navbar.php · F-018 · 2026-11-26
 - [ ] (ops) Chụp lại `tests/smoke/baseline-auth.json` (body asset/HTML đổi): `php tools/smoke.php --cookie=<HTSSOSESSID> --update` — người dùng chạy · F-018 · 2026-11-26
+- [x] F-021 (đã thành spec `features/F-021-lam-lai-giao-dien-khung-chung.md`, 2026-11-27)
+- [ ] (debt) `admin.js` còn query `.admin-tab` / `[data-tab]` không phần tử nào mang (JS chết, F-021 S4 viết lại switchTab) — public/assets/js/admin.js:208,211,264 · F-019 verifier · 2026-11-27
+- [ ] (debt) `editor.js` xử lý `#gridFooter` nhưng không view nào có phần tử này — public/assets/js/modules/nhap/editor.js:69 · F-019 · 2026-11-27
+- [ ] (nit) Khoảng trắng cuối dòng — components/tabs.php:33 · F-019 verifier · 2026-11-27
+- [ ] (test) Thêm vào kịch bản dump: danh sách báo cáo rỗng, span PO "vượt" (`.bns-vuot`), toast, biểu đồ có dữ liệu (DB test chưa có seed cho biểu đồ) — tools/computed-style-dump.js · F-019 verifier · 2026-11-27
+- [ ] (ops) Subagent không có MCP `auggie-local` (5/5 agent báo thiếu, tự lùi về rg/Read) — xem cấu hình MCP cho subagent · F-019 · 2026-11-27
+- [ ] (ops) F-019 đổi body asset + header CSP → `baseline-auth.json` cần chụp lại (gộp với mục F-018 ở trên) · F-019 · 2026-11-27

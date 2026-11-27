@@ -111,7 +111,7 @@ export class GridManager {
             <tr class="is-meta">
                 <td class="is-stick-l">Chỉ tiêu lũy kế</td>
                 ${mocList.map((m, i) => `<td class="${colClass(i)}">${baoCao.chi_tieu_luy_ke[m.id] || 0}</td>`).join('')}
-                <td class="is-stick-r" style="font-weight:400">${lastMocId ? (baoCao.chi_tieu_luy_ke[lastMocId] || 0) : ''}</td>
+                <td class="is-stick-r is-plain">${lastMocId ? (baoCao.chi_tieu_luy_ke[lastMocId] || 0) : ''}</td>
             </tr>
             <tr class="is-meta">
                 <td class="is-stick-l">Hiệu suất</td>
@@ -195,9 +195,9 @@ export class GridManager {
             const value = this.getValue(cd.cong_doan_id, moc.id);
             const qty = isEditable
                 ? `<input class="bns-m-input" ${NUM_ATTRS} aria-label="${name} ${formatMoc(moc.gio)}" data-cd="${cd.cong_doan_id}" data-moc="${moc.id}" value="${value || ''}">`
-                : `<span style="padding-right:6px">${value || ''}</span>`;
+                : `<span class="pr-[6px]">${value || ''}</span>`;
             return `<li class="bns-m-cols${lk ? ' is-lk' : ''}">
-                <div class="bns-m-name"><span class="bns-stt">${idx + 1}</span><div>${name}${lk ? ' <span class="bns-badge bns-badge-primary" style="vertical-align:middle">LK</span>' : ''}</div></div>
+                <div class="bns-m-name"><span class="bns-stt">${idx + 1}</span><div>${name}${lk ? ' <span class="bns-badge bns-badge-primary align-middle">LK</span>' : ''}</div></div>
                 <div class="bns-m-qty">${qty}</div>
                 <div class="bns-m-total" data-m-total="${cd.cong_doan_id}">${this.rowTotal(cd.cong_doan_id)}</div>
             </li>`;

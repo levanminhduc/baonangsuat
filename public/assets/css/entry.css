@@ -213,6 +213,8 @@ body[data-bns-editing] #bnsPageTitle, body[data-bns-editing] #navCreateReportBtn
 .bns-entry-table thead tr:nth-child(3) .is-stick-l { box-shadow: inset -1px 0 0 var(--bns-border), inset 0 -1px 0 var(--bns-border-strong); }
 .bns-entry-table thead tr:nth-child(3) .is-stick-r { box-shadow: inset 1px 0 0 var(--bns-border), inset 0 -1px 0 var(--bns-border-strong); }
 .bns-entry-table tbody .is-stick-r { font-weight: 600; }
+.bns-entry-table .is-stick-r.is-plain { font-weight: 400; }
+.bns-vuot { color: var(--bns-warning); }
 .bns-entry-table .is-now { background: var(--bns-now); }
 .bns-entry-table thead th.is-now { color: var(--bns-primary); }
 .bns-entry-table thead tr.is-meta .is-now { background: #e9ecf3; }

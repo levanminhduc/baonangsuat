@@ -9,7 +9,7 @@
                 <option value="">-- Chọn mã hàng --</option>
             </select>
         </div>
-        <div id="routingTableContainer" style="display: none;">
+        <div id="routingTableContainer" class="hidden">
             <div class="panel-header">
                 <h3 id="routingTitle">Routing cho: </h3>
                 <button id="addRoutingBtn" class="btn btn-primary">+ Thêm Công đoạn</button>

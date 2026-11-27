@@ -49,7 +49,7 @@ export function showLineModal(lineId = null) {
     
     if (lineId) {
         title.textContent = 'Sửa LINE';
-        isActiveGroup.style.display = 'block';
+        isActiveGroup.classList.remove('hidden');
         const line = state.lines.find(l => l.id == lineId);
         if (line) {
             document.getElementById('lineId').value = line.id;
@@ -59,7 +59,7 @@ export function showLineModal(lineId = null) {
         }
     } else {
         title.textContent = 'Thêm LINE mới';
-        isActiveGroup.style.display = 'none';
+        isActiveGroup.classList.add('hidden');
     }
     
     modal.classList.remove('hidden');

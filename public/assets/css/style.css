@@ -1,15 +1,9 @@
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
 :root {
-    --primary-color: #143583;
-    --primary-dark: #0f2a66;
-    --success-color: #4CAF50;
-    --warning-color: #ff9800;
-    --danger-color: #f44336;
+    --primary-color: var(--color-primary);
+    --primary-dark: var(--color-primary-dark);
+    --success-color: var(--color-success);
+    --warning-color: var(--color-warning);
+    --danger-color: var(--color-danger);
     --border-color: #ddd;
     --header-bg: #f5f5f5;
     --cell-focus: #e3f2fd;
@@ -75,7 +69,6 @@ body {
     margin-bottom: 0;
 }
 
-/* Custom Select Style using Tailwind-like approach but with custom arrow */
 select.custom-select {
     appearance: none;
     -webkit-appearance: none;
@@ -134,37 +127,11 @@ select.custom-select {
     cursor: not-allowed;
 }
 
-.alert {
-    padding: 12px 15px;
-    border-radius: 4px;
-    margin-bottom: 15px;
-}
-
-/* Legacy overrides for line select modal */
-
 .app-container {
     display: flex;
     flex-direction: column;
     flex: 1;
     padding-bottom: 50px;
-}
-
-.header {
-    background: var(--primary-color);
-    color: #fff;
-    padding: 10px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.header h1 {
-    font-size: 18px;
-    font-weight: 500;
-}
-
-.user-info {
-    font-size: 13px;
 }
 
 .hieu-suat-green {
@@ -180,11 +147,6 @@ select.custom-select {
 .hieu-suat-red {
     color: #c62828 !important;
     background: #ffebee !important;
-}
-
-@keyframes saved-flash {
-    0% { background: #c8e6c9; }
-    100% { background: transparent; }
 }
 
 .cell-luyke {
@@ -240,41 +202,11 @@ select.custom-select {
     50% { opacity: 0.5; }
 }
 
-.loading-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(255,255,255,0.8);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    z-index: 9999;
-}
-
-.spinner {
-    width: 40px;
-    height: 40px;
-    border: 3px solid var(--border-color);
-    border-top-color: var(--primary-color);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-}
-
-@keyframes spin {
-    to { transform: rotate(360deg); }
-}
-
-/* Modal override with Tailwind-like features but keeping legacy selectors */
 .modal {
-    /* Tailwind classes handle layout now, but we keep z-index assurance */
     z-index: 1000;
 }
 
-/* Remove old modal styles that might conflict or look bad with Tailwind */
 .modal-content {
-    /* Reset old styles */
     background: transparent;
     padding: 0;
     border-radius: 0;
@@ -282,8 +214,6 @@ select.custom-select {
     max-width: none;
     max-height: none;
     overflow-y: visible;
-    
-    /* Animation entry */
     animation: modalPopIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
@@ -297,14 +227,6 @@ select.custom-select {
         transform: scale(1) translateY(0);
     }
 }
-
-/* Line Select Modal Specifics */
-
-/* 
-   Since we cannot change JS to add transition classes, 
-   we use CSS animations on the content elements.
-   The backdrop blur is handled by Tailwind classes on the container.
-*/
 
 .report-list {
     background: #fff;
@@ -341,6 +263,11 @@ select.custom-select {
 .report-table th {
     background: var(--header-bg);
     font-weight: 600;
+}
+
+.report-table td.is-empty {
+    padding: 30px;
+    text-align: center;
 }
 
 .report-table tbody tr:hover {
@@ -381,65 +308,10 @@ select.custom-select {
     color: #1565c0;
 }
 
-.hidden {
-    display: none !important;
-}
-
-.toast {
-    position: fixed;
-    bottom: 60px;
-    right: 20px;
-    padding: 12px 20px;
-    border-radius: 4px;
-    color: #fff;
-    font-size: 13px;
-    z-index: 9999;
-    animation: slideIn 0.3s ease;
-}
-
-.toast.success {
-    background: var(--success-color);
-}
-
-.toast.error {
-    background: var(--danger-color);
-}
-
-.toast.warning {
-    background: var(--warning-color);
-}
-
-@keyframes slideIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
 @media (max-width: 768px) {
     /* Global & Layout */
-    .main-tabs-container {
-        display: none !important;
-    }
-
-    /* .app-container padding-bottom handled globally */
     .app-container {
         padding-bottom: 10px;
-    }
-
-    .header {
-        flex-direction: column;
-        gap: 10px;
-        padding: 10px;
-    }
-
-    .header h1 {
-        width: 100%;
-        text-align: center;
     }
 
     /* Report List */
@@ -466,14 +338,6 @@ select.custom-select {
     .report-table td {
         padding: 10px;
     }
-
-    /* Grid Container & Excel Grid */
-
-    /* Sticky Columns Logic */
-    
-    /* Highlight readonly/system cells to distinguish from input */
-    
-    /* Fix sticky background colors */
 
     /* Modal Mobile */
     .modal-content {
@@ -503,34 +367,10 @@ select.custom-select {
         font-size: 11px;
         padding: 8px 10px;
     }
-
-    /* Hide Luy Ke column on mobile */
 }
 
 .admin-content {
     padding: 20px;
-}
-
-.admin-tab {
-    padding: 12px 24px;
-    border: none;
-    background: transparent;
-    cursor: pointer;
-    font-size: 14px;
-    font-weight: 500;
-    color: #666;
-    border-bottom: 2px solid transparent;
-    margin-bottom: -2px;
-    transition: all 0.2s;
-}
-
-.admin-tab:hover {
-    color: var(--primary-color);
-}
-
-.admin-tab.active {
-    color: var(--primary-color);
-    border-bottom-color: var(--primary-color);
 }
 
 .admin-tab-content {
@@ -601,12 +441,6 @@ select.custom-select {
 }
 
 @media (max-width: 768px) {
-    
-    .admin-tab {
-        padding: 10px 16px;
-        font-size: 13px;
-    }
-    
     .admin-table th,
     .admin-table td {
         padding: 10px;
@@ -624,55 +458,14 @@ select.custom-select {
     }
 }
 
-/* =========================================
-   Navbar Styles (from includes/navbar.php)
-   ========================================= */
-
 /* =======================================================
    Confirm Modal Styles (from includes/components/confirm-modal.php)
    ======================================================= */
 .bg-navbar-theme {
-    background-color: #143583 !important;
+    background-color: var(--primary-color) !important;
 }
 .bg-navbar-theme:hover {
-    background-color: #0e255c !important;
-}
-
-/* History & Tabs */
-.main-tabs-container {
-    background: #fff;
-    border-bottom: 1px solid var(--border-color);
-}
-
-.tab-btn {
-    position: relative;
-    border-bottom-width: 2px;
-}
-
-.tab-btn.active::after {
-    content: '';
-    position: absolute;
-    bottom: -2px;
-    left: 0;
-    right: 0;
-    height: 2px;
-    background-color: var(--primary-color);
-}
-
-/* History Table specifics */
-
-/* History Header Mobile Responsive */
-@media (max-width: 768px) {
-
-    /* LINE: Top left */
-
-    /* MH: Top right */
-
-    /* Row 2: LĐ | CTNS | CT/Giờ */
-
-    /* Row 3: Ngày (Full width) */
-
-    /* Header Actions (Unlock button) */
+    background-color: var(--primary-dark) !important;
 }
 
 /* Pagination Styles Override (if needed) */

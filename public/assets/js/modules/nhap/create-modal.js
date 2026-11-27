@@ -30,7 +30,7 @@ export const createModalMethods = {
         }
         
         if (this.context?.can_create_report_any_line && lineGroup && lineSelect) {
-            lineGroup.style.display = 'block';
+            lineGroup.classList.remove('hidden');
             try {
                 const response = await api('GET', '/admin/lines');
                 if (response.success) {
@@ -43,7 +43,7 @@ export const createModalMethods = {
                 console.error('Error loading lines', e);
             }
         } else if (lineGroup) {
-            lineGroup.style.display = 'none';
+            lineGroup.classList.add('hidden');
         }
 
         if (maHangSelect) {

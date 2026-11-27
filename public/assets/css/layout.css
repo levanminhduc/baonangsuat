@@ -1,8 +1,8 @@
 /* Khung trang: sidebar trái + thanh trên nền xanh hệ thống (views/partials/navbar.php).
    Class tiền tố bns- để không đụng .btn, .admin-tab... của style.css / admin.css. */
 :root {
-    --bns-primary: #143583;
-    --bns-primary-hover: #0f2a66;
+    --bns-primary: var(--color-primary);
+    --bns-primary-hover: var(--color-primary-dark);
     --bns-surface: #ffffff;
     --bns-fg: #1f2937;
     --bns-fg-soft: #464c57;
@@ -232,6 +232,3 @@ body[data-bns-menu-open] .bns-overlay { opacity: 1; pointer-events: auto; }
 @media (prefers-reduced-motion: reduce) {
     .bns-sidebar, .bns-overlay, .bns-group-body, .bns-group-btn svg { transition: none !important; }
 }
-
-/* Thanh tab cũ của trang nhập: sidebar đã có Nhập năng suất / Lịch sử. Giữ trong DOM vì app.js dùng. */
-#mainTabs { display: none !important; }

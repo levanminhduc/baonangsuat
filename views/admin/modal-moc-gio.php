@@ -25,7 +25,7 @@
                 <input type="number" id="mocGioPhutLuyKe" name="so_phut_hieu_dung_luy_ke" value="0" min="0" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none">
                 <p class="text-xs text-gray-500">Tổng số phút làm việc hiệu dụng tính đến mốc giờ này</p>
             </div>
-            <div class="form-group" id="mocGioIsActiveGroup" style="display:none">
+            <div class="form-group hidden" id="mocGioIsActiveGroup">
                 <div class="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" id="mocGioIsActive" name="is_active" checked class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary">
                     <label for="mocGioIsActive" class="text-sm font-medium text-gray-700 cursor-pointer select-none">Đang hoạt động</label>

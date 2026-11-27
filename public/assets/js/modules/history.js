@@ -158,7 +158,7 @@ export class HistoryModule {
         const { page, total_pages, total_records } = pagination;
         
         let html = `
-            <div class="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+            <div class="max-sm:hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
                 <div>
                     <p class="text-sm text-gray-700">
                         Hiển thị <span class="font-medium">${(page - 1) * this.pageSize + 1}</span> đến <span class="font-medium">${Math.min(page * this.pageSize, total_records)}</span> trong số <span class="font-medium">${total_records}</span> kết quả

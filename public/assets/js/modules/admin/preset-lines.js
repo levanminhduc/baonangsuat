@@ -231,10 +231,8 @@ export function bindPresetLinesEvents(renderPresetsTable) {
                 const text = item.textContent.toLowerCase();
                 if (text.includes(term)) {
                     item.classList.remove('hidden');
-                    item.style.display = 'flex';
                 } else {
                     item.classList.add('hidden');
-                    item.style.display = 'none';
                 }
             });
         });

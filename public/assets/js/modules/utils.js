@@ -25,7 +25,7 @@ export function showLoading(message = null) {
     overlay.classList.remove('hidden');
     void overlay.offsetWidth;
 
-    overlay.style.pointerEvents = 'auto';
+    overlay.classList.remove('pointer-events-none');
     overlay.classList.remove('opacity-0');
     overlay.querySelector('.transform')?.classList.remove('scale-95');
 
@@ -49,7 +49,7 @@ export function hideLoading() {
 
     overlay.classList.add('opacity-0');
     overlay.querySelector('.transform')?.classList.add('scale-95');
-    overlay.style.pointerEvents = 'none';
+    overlay.classList.add('pointer-events-none');
 
     setTimeout(() => {
         overlay.classList.add('hidden');

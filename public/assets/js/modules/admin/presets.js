@@ -63,7 +63,7 @@ export function showPresetModal(presetId = null) {
     
     if (presetId) {
         title.textContent = 'Sửa Preset';
-        isActiveGroup.style.display = 'block';
+        isActiveGroup.classList.remove('hidden');
         const preset = state.presets.find(p => p.id == presetId);
         if (preset) {
             document.getElementById('presetId').value = preset.id;
@@ -74,7 +74,7 @@ export function showPresetModal(presetId = null) {
         }
     } else {
         title.textContent = 'Thêm Preset mới';
-        isActiveGroup.style.display = 'none';
+        isActiveGroup.classList.add('hidden');
     }
     
     modal.classList.remove('hidden');

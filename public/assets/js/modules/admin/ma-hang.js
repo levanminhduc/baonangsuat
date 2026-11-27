@@ -61,7 +61,7 @@ export function showMaHangModal(maHangId = null) {
     
     if (maHangId) {
         title.textContent = 'Sửa Mã hàng';
-        isActiveGroup.style.display = 'block';
+        isActiveGroup.classList.remove('hidden');
         const mh = state.maHang.find(m => m.id == maHangId);
         if (mh) {
             document.getElementById('maHangId').value = mh.id;
@@ -71,7 +71,7 @@ export function showMaHangModal(maHangId = null) {
         }
     } else {
         title.textContent = 'Thêm Mã hàng mới';
-        isActiveGroup.style.display = 'none';
+        isActiveGroup.classList.add('hidden');
     }
     
     modal.classList.remove('hidden');

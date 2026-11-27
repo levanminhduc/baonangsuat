@@ -13,7 +13,7 @@
                     </div>
                     <div class="text-gray-600">
                         <span class="font-medium block sm:inline">Kéo thả file Excel vào đây</span>
-                        <span class="text-gray-400 hidden sm:inline"> hoặc </span>
+                        <span class="text-gray-400 max-sm:hidden"> hoặc </span>
                         <span class="text-primary font-medium hover:underline block sm:inline mt-1 sm:mt-0">Chọn file</span>
                     </div>
                     <p class="text-xs sm:text-sm text-gray-400">Hỗ trợ: .xlsx, .xls (tối đa 10MB)</p>

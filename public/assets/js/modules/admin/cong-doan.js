@@ -50,7 +50,7 @@ export function showCongDoanModal(congDoanId = null) {
     
     if (congDoanId) {
         title.textContent = 'Sửa Công đoạn';
-        isActiveGroup.style.display = 'block';
+        isActiveGroup.classList.remove('hidden');
         const cd = state.congDoan.find(c => c.id == congDoanId);
         if (cd) {
             document.getElementById('congDoanId').value = cd.id;
@@ -61,7 +61,7 @@ export function showCongDoanModal(congDoanId = null) {
         }
     } else {
         title.textContent = 'Thêm Công đoạn mới';
-        isActiveGroup.style.display = 'none';
+        isActiveGroup.classList.add('hidden');
     }
     
     modal.classList.remove('hidden');

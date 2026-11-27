@@ -12,27 +12,6 @@ $page = [
 ?>
     <div class="app-container">
         
-        <!-- Main Tabs -->
-        <div class="main-tabs-container px-4 sm:px-6 pt-4 hidden" id="mainTabs">
-            <nav class="flex space-x-4 border-b border-gray-200" aria-label="Tabs">
-                <button
-                    type="button"
-                    id="tabInput"
-                    class="tab-btn active border-primary text-primary whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm transition-colors focus:outline-none"
-                    aria-current="page"
-                >
-                    Nhập báo cáo
-                </button>
-                <button
-                    type="button"
-                    id="tabHistory"
-                    class="tab-btn border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 whitespace-nowrap py-3 px-1 border-b-2 font-medium text-sm transition-colors focus:outline-none hidden"
-                >
-                    Lịch sử
-                </button>
-            </nav>
-        </div>
-
         <!-- Tab Content: Input -->
         <div id="tabContentInput" class="tab-content block">
             <div id="reportListContainer" class="report-list">
@@ -147,7 +126,7 @@ $page = [
                 </button>
             </div>
             <form id="createForm" class="p-6 space-y-4">
-                <div class="form-group space-y-1" id="modalLineGroup" style="display: none;">
+                <div class="form-group space-y-1 hidden" id="modalLineGroup">
                     <label for="modalLine" class="block text-sm font-medium text-gray-700">Chọn LINE</label>
                     <select id="modalLine" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none bg-white"></select>
                 </div>
@@ -155,7 +134,7 @@ $page = [
                     <label for="modalNgay" class="block text-sm font-medium text-gray-700">Ngày báo cáo</label>
                     <input type="date" id="modalNgay" value="<?php echo date('Y-m-d'); ?>" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none">
                 </div>
-                <div class="form-group" style="display: none;">
+                <div class="form-group hidden">
                     <label for="modalCa">Ca làm việc</label>
                     <select id="modalCa" required></select>
                 </div>

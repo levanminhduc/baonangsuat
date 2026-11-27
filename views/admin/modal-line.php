@@ -17,7 +17,7 @@
                 <label for="tenLine" class="block text-sm font-medium text-gray-700">Tên LINE</label>
                 <input type="text" id="tenLine" name="ten_line" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none">
             </div>
-            <div class="form-group" id="isActiveGroup" style="display:none">
+            <div class="form-group hidden" id="isActiveGroup">
                 <div class="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" id="isActive" name="is_active" checked class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary">
                     <label for="isActive" class="text-sm font-medium text-gray-700 cursor-pointer select-none">Đang hoạt động</label>

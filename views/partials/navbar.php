@@ -104,7 +104,7 @@ if ($isLoggedIn) {
         <div class="bns-brand-home">
         <?php endif; ?>
             <img src="img/logoht.svg" alt="">
-            <div class="bns-label" style="min-width:0">
+            <div class="bns-label min-w-0">
                 <div class="bns-brand-name">Báo năng suất</div>
                 <div class="bns-brand-sub">Hòa Thọ Điện Bàn</div>
             </div>

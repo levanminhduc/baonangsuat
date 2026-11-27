@@ -4,7 +4,7 @@
      Giữ dạng bảng, mỗi mục một dòng. Lý do nằm ở DECISIONS.md, mẹo nằm ở KNOWLEDGE.md. -->
 
 Status: READY
-Last updated: 2026-11-26 by /go F-018
+Last updated: 2026-11-27 by /go F-019
 Synced at commit: 9765f3d
 
 ## Modules
@@ -28,7 +28,7 @@ Synced at commit: 9765f3d
 | fe-app | public/assets/js/app.js (entry) + modules/nhap/{report-list,create-modal,po-editor,editor,autosave,workflow}.js + modules/ | NangSuatApp: màn nhập năng suất, grid auto-save, lịch sử, lũy kế | F-002 |
 | fe-admin | public/assets/js/admin.js + modules/admin/ | Admin SPA, module lazy-load theo `deps` | F-005 |
 | fe-chart | public/assets/js/bieu-do.js (entry) + modules/bieu-do/{state,format,filters,data,charts,chart-type,matrix}.js; Chart.js tại assets/vendor | Trang biểu đồ | F-012 |
-| tests-tools | tests/php, tests/smoke, tools/ | Unit/structure test, smoke so baseline HTTP, build CSS, `tools/computed-style-dump.js` (so computed style toàn DOM before/after qua Playwright `browser_run_code`) | (legacy) |
+| tests-tools | tests/php, tests/smoke, tools/ | Unit/structure test, smoke so baseline HTTP, build CSS, `tools/computed-style-dump.js` (chụp computed style toàn DOM theo kịch bản qua Playwright `browser_run_code`) + `tools/computed-style-diff.js` (node, so hai bộ dump); `css_structure_test` khoá hex thương hiệu, một `.hidden`, không inline style, thứ tự `@import` | (legacy); F-019 |
 
 ## Shared contracts
 
@@ -106,10 +106,10 @@ DB `nang_suat` trừ khi ghi khác. Schema: `database/nang_suat_schema.sql` (+ `
 
 ## Architecture rules
 
-- Giao diện không gọi host ngoài: một bundle `public/assets/tailwind/dist/app.css` (commit), thứ tự import trong `src/app.css` là hợp đồng (CSS tay → preflight → compat → utility, không layer). Xem D-005.
+- Giao diện không gọi host ngoài: một bundle `public/assets/tailwind/dist/app.css` (commit), thứ tự import trong `src/app.css` là hợp đồng (CSS tay → preflight → compat → utility, không layer). Xem D-005. Màu thương hiệu chỉ khai ở `@theme` (biến cũ là bí danh ở `:root`, D-013); một `.hidden !important` ở `src/app.css` (D-014).
 - Controller không `new` service: khai ở constructor, `Container` dựng (`structure_test` khoá).
 - HTML không có `on*=`; dùng `data-action` / `data-fn` + listener uỷ quyền; hàm admin đăng ký qua `registerActions` (D-010). Dữ liệu vào `innerHTML` qua `escapeHtml`.
-- CSP `script-src 'self'`: không `<script>` inline thực thi, không `window.*`; dữ liệu PHP → JS qua `application/json` + `readPageData` (D-012). `fe_structure_test` khoá.
+- CSP `script-src 'self'`: không `<script>` inline thực thi, không `window.*`; dữ liệu PHP → JS qua `application/json` + `readPageData` (D-012). `fe_structure_test` khoá. `style-src 'self'`: không `style=` / `<style>` trong HTML (kể cả HTML sinh từ JS), ẩn/hiện bằng class `hidden`; JS gán `el.style.x` (CSSOM) vẫn chạy (D-015).
 - Request: `.htaccess` → `public/index.php` → Router (`config/routes.php`) → middleware → Controller → Service → `Database::get*()`. Chi tiết: `.claude/rules/`.
 - Controller gọi service, không truy DB (UserPermissionsController đã dùng UserPermissionService). View không truy DB.
 - Quyền/đăng nhập/CSRF chỉ qua middleware, không kiểm tay trong controller.

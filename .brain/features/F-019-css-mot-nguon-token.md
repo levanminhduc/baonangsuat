@@ -1,5 +1,5 @@
 # F-019 CSS: một nguồn token màu, cắt style.css, một cách ẩn phần tử
-Status: APPROVED   <!-- duyệt 2026-11-26 sau rà lại. DOC = chỉ giữ làm tài liệu -->
+Status: DONE   <!-- 2026-11-27, verifier PASS vòng 2 -->
 Related: F-016 extends (bundle Tailwind v4, D-005) · F-017 depends on (`tools/computed-style-dump.js`) · F-018 depends on (toast thành module, bỏ nhánh `div.toast`)
 Complexity: hard   <!-- đụng hợp đồng cascade D-005; phải chứng minh bằng computed style -->
 Risk: normal
@@ -31,6 +31,7 @@ Màu thương hiệu `#143583` được khai ở ba nơi (`@theme` `--color-prim
 - AC6 Giao diện không đổi: `tools/computed-style-dump.js` trên 5 trang (nhap-nang-suat, admin, bieu-do, huong-dan, no-line) × 2 bề rộng (1366, 390), trước và sau, khác biệt = rỗng, ngoại trừ được phép:
   - nền tiêu đề modal xác nhận khi rê chuột: `#0e255c` → `#0f2a66` (`style.css:638` dùng `--color-primary-dark`);
   - toast loại info trên trang no-line theo `primary` của theme (xanh dương) thay vì xanh đậm.
+  - Amended 2026-11-27 (PLAN_ISSUE S3, người dùng duyệt): dist ở 4e2fdbc không có `.hidden{display:none!important}` (bộ nén gộp rule và làm mất `!important`), nên rule id thắng `.hidden`. Sau việc này `.hidden` có `!important` thật; được phép khác: `#editorContainer.hidden` (màn danh sách) và `#tabContentInput.hidden` (màn Lịch sử) chuyển từ hiển thị sang `display:none`, kéo theo kích thước của con cháu và phần tử kề. Hai chỗ `hidden sm:…` (`history.js:161`, `views/admin/tab-import.php:16`) đổi sang `max-sm:hidden` để giữ đúng hành vi đang chạy (hiện từ 640px).
 - AC7 `public/assets/tailwind/dist/app.css` build lại và commit; kích thước không tăng; `git diff --exit-code` sau khi chạy lại `tools\build-css.bat`. Build tất định: `@import "tailwindcss/utilities.css" source(none);` để Tailwind chỉ quét các dòng `@source` (hiện nó quét cả `.brain/`, docs — chính spec này chứa `bg-[#143583]`, `p-[30px]`). Đã thử 2026-11-26 trên bản sao: dist 75722 → 74783 byte, chỉ mất 11 selector không nơi nào trong `views/ components/ public/assets/js/ app/` dùng đứng riêng: `.blur-sm .contents .h-10 .h-20 .w-10 .w-20 .resize .ring .shrink .transition .z-[150]`.
 - AC8 Nếu AC3 đạt và trình duyệt không báo vi phạm: CSP `style-src 'self'` (không `'unsafe-inline'`). Có vi phạm không gỡ được trong phạm vi → giữ nguyên CSP, ghi BACKLOG kèm nguồn vi phạm.
 - AC9 Không hồi quy: `php tests/php/run.php` 0 fail; `php tools/smoke.php` khớp baseline (chụp lại trong commit đổi HTML/CSP, ghi lý do).
@@ -50,7 +51,7 @@ Màu thương hiệu `#143583` được khai ở ba nơi (`@theme` `--color-prim
   - `~ app.js switchMainTab` (218-244): chỉ còn bật/tắt `#tabContentInput` / `#tabContentHistory` và thanh trên.
   - `~ modules/utils.js showLoading/hideLoading` (owner F-018): `overlay.style.pointerEvents` → class.
 - Test: `+ tests/php/css_structure_test.php`.
-- Tool: `~ tools/computed-style-dump.js` (owner F-017): thêm chế độ chụp trang sống theo kịch bản, lưu JSON, không gỡ `.hidden` (xem S2).
+- Tool: `~ tools/computed-style-dump.js` (owner F-017): thêm chế độ chụp trang sống theo kịch bản, lưu JSON, không gỡ `.hidden` (xem S2). Amended 2026-11-27 (S2): `+ tools/computed-style-diff.js` — phần so hai bộ JSON chạy bằng node vì Playwright MCP không ghi được file.
 
 ## 5. Overlap check
 | Việc liên quan | Chồng ở đâu | Quyết định |
@@ -101,7 +102,8 @@ Done when: chạy dump hai lần liên tiếp trên code chưa đổi cho khác 
 ### S3 [opus] Cắt style.css / admin.css / entry.css
 Files: `public/assets/css/style.css`, `admin.css`, `entry.css`, `public/assets/tailwind/src/app.css`
 Do: (1) Xoá reset dòng 1-5 của `style.css` (preflight ở sau đã đặt `margin/padding/box-sizing` cho `*`). (2) Chuyển `.hidden`: xoá `style.css:384-386` và `admin.css:37-39` (dòng 36 là comment của nó), thêm rule ở `src/app.css` ngay sau `@import "./v3-space.css"` kèm một dòng comment lý do. (3) Xoá `.toast*` + `@keyframes slideIn` (388-421). (4) Với từng class còn lại trong 3 file: tìm nơi dùng theo ngữ cảnh class (`class="…"`, `classList.*`, `className`, `querySelector`, chuỗi ghép) trong `views/`, `components/`, `public/assets/js/`; loại trừ tiền tố ghép `status-`, `bns-badge-`, `hieu-suat-`, `luy-ke-`. Ứng viên đã thấy không có `class="…"` nào: `.alert` (137), `.header` + `.header h1` (152-164 và trong 2 khối `@media`), `.user-info` (166), `.loading-overlay` (243), `.spinner` (256), `excel-grid`, `report-header` (entry.css), `user-info-bar`, `user-name`, `separator` (admin.css). Xoá cái nào xác nhận không nơi dùng; `.user-info` còn được `app.js:247` `querySelector` → xoá luôn `renderHeader` (246-251) và lời gọi ở `app.js:193` nếu không view nào có phần tử đó. Ghi danh sách đã xoá / giữ lại kèm lý do vào báo cáo chạy. (5) Xoá comment "Tailwind…" (78, 269-307) và tiêu đề khối rỗng (143, 301, 662); GIỮ comment 627-633 (đứng trên rule `.bg-navbar-theme` đang dùng). (6) `src/app.css` dòng 19: `@import "tailwindcss/utilities.css" source(none);`; build; kiểm dist chỉ mất đúng 11 selector ở AC7 (so tập selector trước/sau). (Orchestrator làm: phán đoán cascade, sai là vỡ giao diện.)
-Done when: AC2, AC5, AC4 (trừ phần mainTabs); so computed style: rỗng.
+Amended 2026-11-27: (7) `history.js:161` `hidden sm:flex-1 sm:flex …` → `max-sm:hidden sm:flex-1 sm:flex …`; `views/admin/tab-import.php:16` `hidden sm:inline` → `max-sm:hidden`. (8) Soát mọi phần tử mang class `hidden` mà JS hiện bằng `style.display` (inline không còn thắng `!important`) — sửa ngay ở bước này nếu có, không chờ S5.
+Done when: AC2, AC5, AC4 (trừ phần mainTabs); so computed style: chỉ các khác biệt được phép ở AC6.
 
 ### S4 [sonnet] Gom token màu thương hiệu
 Files: `public/assets/css/style.css` (7-12, 634-639), `layout.css` (4-5), `chart.css:28`, `guide.css:2,15`, `components/tabs.php` (33, 72, 80), `public/assets/js/modules/toast.js` (4 class `bg-[#…]` chép từ `components/toast.php:72-85`)

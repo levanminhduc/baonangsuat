@@ -75,7 +75,7 @@ export const poEditorMethods = {
 
     poEditorHtml() {
         const selectClass = 'w-full px-2 py-1 border border-gray-300 rounded bg-white text-sm';
-        return `<div id="poEditor" class="bns-field hidden flex-wrap gap-2" style="flex-basis: 100%">
+        return `<div id="poEditor" class="bns-field hidden flex-wrap gap-2 basis-full">
             <select id="poEditPo" class="${selectClass}" aria-label="PO"></select>
             <div id="poEditSubGroup" class="hidden w-full"><select id="poEditSubart" class="${selectClass}" aria-label="Subart"></select></div>
             <span id="poEditHint" class="hidden text-xs text-warning">Không kết nối được dữ liệu PO</span>

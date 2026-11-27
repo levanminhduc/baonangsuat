@@ -30,7 +30,7 @@ This file provides guidance to agents when working with code in this repository.
 - **`la_cong_doan_tinh_luy_ke` flag**: Only stages with this flag=1 are cumulative-calculated
 - **CSRF protection for API**: All POST/PUT/DELETE endpoints require X-CSRF-Token header. Token fetched via GET /api/csrf-token
 - **CSRF token persistence**: Token created once per session, reused until session expires
-- **Security headers**: pages get the `security-headers` middleware (nosniff, DENY, CSP with `script-src 'self'`, no `'unsafe-inline'` for scripts); API gets nosniff + DENY from `App\Http\Cors`
+- **Security headers**: pages get the `security-headers` middleware (nosniff, DENY, CSP with `script-src 'self'`, `style-src 'self'`, no `'unsafe-inline'`); API gets nosniff + DENY from `App\Http\Cors`
 - **CORS is loose (known risk)**: API sends `Access-Control-Allow-Origin: *` (what clients effectively got before, via the old `api/.htaccess`); `Allow-Credentials: true` only for localhost origins. See `App\Http\Cors`
 - **Permission-based history access**: `can_view_history` permission required for non-admin users to view report history
 - **Moc Gio Set fallback**: LINE-specific preset → default preset (is_default=1) for same ca_id

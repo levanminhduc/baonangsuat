@@ -9,7 +9,7 @@ export async function handleRoutingMaHangChange() {
     const container = document.getElementById('routingTableContainer');
     
     if (!maHangId) {
-        container.style.display = 'none';
+        container.classList.add('hidden');
         setSelectedMaHangId(null);
         return;
     }
@@ -21,7 +21,7 @@ export async function handleRoutingMaHangChange() {
     document.getElementById('routingTitle').textContent = `Routing cho: ${mh ? mh.ma_hang + ' - ' + mh.ten_hang : ''}`;
     
     await loadRouting(state.selectedMaHangId);
-    container.style.display = 'block';
+    container.classList.remove('hidden');
 }
 
 export async function loadRouting(maHangId) {
@@ -92,7 +92,7 @@ export function showRoutingModal(routingId = null) {
     
     if (routingId) {
         title.textContent = 'Sửa Routing';
-        congDoanGroup.style.display = 'none';
+        congDoanGroup.classList.add('hidden');
         const r = state.routing.find(rt => rt.id == routingId);
         if (r) {
             document.getElementById('routingId').value = r.id;
@@ -104,7 +104,7 @@ export function showRoutingModal(routingId = null) {
         }
     } else {
         title.textContent = 'Thêm Công đoạn vào Routing';
-        congDoanGroup.style.display = 'block';
+        congDoanGroup.classList.remove('hidden');
         const maxThuTu = state.routing.length > 0 ? Math.max(...state.routing.map(r => r.thu_tu)) : 0;
         document.getElementById('routingThuTu').value = maxThuTu + 1;
     }

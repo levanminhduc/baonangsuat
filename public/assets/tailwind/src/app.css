@@ -16,8 +16,13 @@
 
 @import "tailwindcss/preflight.css";
 @import "./v3-compat.css";
-@import "tailwindcss/utilities.css";
+@import "tailwindcss/utilities.css" source(none);
 @import "./v3-space.css";
+
+/* Nhiều phần tử mang cả hidden lẫn flex/grid: !important để hidden luôn thắng, bất kể thứ tự utility. */
+.hidden {
+  display: none !important;
+}
 
 @source "../../../../views/**/*.php";
 @source "../../../../components/**/*.php";

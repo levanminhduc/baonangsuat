@@ -25,8 +25,13 @@ Một entry duy nhất, `@import` theo thứ tự sau, tất cả KHÔNG nằm t
 4. Tailwind preflight.
 5. `v3-compat.css`: các mặc định preflight v3 mà view còn dựa vào (màu border, màu placeholder, con trỏ nút,
    nền input, ô ngày).
-6. Utilities.
+6. Utilities (`@import "tailwindcss/utilities.css" source(none)`: chỉ quét các dòng `@source`, không quét
+   `.brain/` hay docs, nên build tất định).
 7. `v3-space.css`: `space-x/space-y` theo selector của v3.
+
+Sau dãy `@import` có đúng một rule `.hidden { display: none !important; }` (nhiều phần tử mang cả `hidden`
+lẫn `flex`, cần `!important` để `hidden` luôn thắng). `tests/php/css_structure_test.php` khoá 13 dòng `@import`
+này, đúng một định nghĩa `.hidden`, không `style="` / `.style.display` trong view và JS.
 
 Thứ tự là hợp đồng. Dưới Play CDN trước đây, style của Tailwind được chèn sau các `<link>`, nên CSS tay có
 specificity cao hơn (vd input trong `.form-group`, `.modal-content`) vẫn thắng utility. Bundle giữ đúng cascade
@@ -34,11 +39,19 @@ specificity cao hơn (vd input trong `.form-group`, `.modal-content`) vẫn th�
 
 Theme token: `primary #143583`, `primary-dark #0f2a66`, `success #4CAF50`, `warning #ff9800`,
 `danger #f44336`, cùng thang `shadow-sm`, `blur-sm`, `radius-sm` và line-height chữ theo v3.
+`@theme` là nguồn màu duy nhất. Các biến cũ `--primary-color`, `--primary-dark`, `--success-color`,
+`--warning-color`, `--danger-color` (`style.css`) và `--bns-primary*` (`layout.css`) là bí danh `var(--color-*)`
+khai ở `:root`.
+
+CSP của trang là `style-src 'self'`: không dùng `style="..."` hay `<style>`; ẩn/hiện bằng class `hidden`.
+Gán `element.style.x` từ JS (CSSOM) vẫn chạy.
 
 ## Trang no-line
 
 Không có build thứ hai. `no-line.php` đặt `bodyClass = 'theme-no-line'`; class này ghi đè `--color-primary`
-thành `#2196F3` và `--color-primary-dark` thành `#1976D2`.
+thành `#2196F3` và `--color-primary-dark` thành `#1976D2`. Class này nằm trên `<body>` còn các bí danh khai ở
+`:root` (đã tính xong giá trị), nên chỉ utility `primary` đổi sang xanh dương; thanh trên và nút dùng bí danh
+vẫn xanh đậm như trước.
 
 ## Chart.js
 

@@ -4,8 +4,8 @@ Ghi các quyết định đã chốt cho cả app. Đổi thì sửa ở đây t
 
 ## Khung trang (`views/partials/navbar.php`, `public/assets/css/layout.css`)
 
-- Sidebar trái gọn, nhóm phẳng. Mục đang xem + nhóm cha tô xanh `#143583`, bo góc nhỏ (6px).
-- Thanh trên nền xanh `#143583`, chữ trắng, liền với dòng logo của sidebar.
+- Sidebar trái gọn, nhóm phẳng. Mục đang xem + nhóm cha tô xanh `primary` (`#143583`, khai ở `@theme` của `src/app.css`), bo góc nhỏ (6px).
+- Thanh trên nền xanh `primary` (`#143583`), chữ trắng, liền với dòng logo của sidebar.
 - Từ 1024px: sidebar cố định 224px, thu về dải icon 56px (nhớ trong `localStorage`).
   Dưới 1024px: panel trượt từ trái, mở bằng nút menu.
 - 11 tab admin nằm trong sidebar, 4 nhóm: Người dùng & LINE, Mã hàng & Công đoạn, Mốc giờ, Nhập liệu hàng loạt.

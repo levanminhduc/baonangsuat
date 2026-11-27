@@ -48,7 +48,7 @@ export async function handleMocGioFilterChange() {
     const fallbackNotice = document.getElementById('mocGioFallbackNotice');
     
     if (!caId) {
-        container.style.display = 'none';
+        container.classList.add('hidden');
         setSelectedCaId(null);
         setSelectedLineIdForMocGio(null);
         return;
@@ -63,25 +63,25 @@ export async function handleMocGioFilterChange() {
     if (lineId && lineId !== 'default') {
         const line = state.lines.find(l => l.id == lineId);
         titleText += ` - ${line ? line.ten_line : 'LINE ' + lineId}`;
-        copyBtn.style.display = 'inline-block';
+        copyBtn.classList.remove('hidden');
     } else {
         titleText += ' (Mặc định)';
-        copyBtn.style.display = 'none';
+        copyBtn.classList.add('hidden');
     }
     
     document.getElementById('mocGioTitle').textContent = titleText;
     
     await loadMocGio(caId, lineId === 'default' ? 'default' : lineId);
-    container.style.display = 'block';
+    container.classList.remove('hidden');
     
     const hasLineSpecific = state.mocGio.length > 0 && state.mocGio.some(m => m.line_id != null);
     if (lineId && lineId !== 'default' && !hasLineSpecific) {
-        fallbackNotice.style.display = 'block';
-        copyBtn.style.display = 'inline-block';
+        fallbackNotice.classList.remove('hidden');
+        copyBtn.classList.remove('hidden');
     } else {
-        fallbackNotice.style.display = 'none';
+        fallbackNotice.classList.add('hidden');
         if (lineId && lineId !== 'default') {
-            copyBtn.style.display = 'none';
+            copyBtn.classList.add('hidden');
         }
     }
 }
@@ -150,7 +150,7 @@ export function showMocGioModal(mocGioId = null) {
     
     if (mocGioId) {
         title.textContent = 'Sửa Mốc giờ';
-        isActiveGroup.style.display = 'block';
+        isActiveGroup.classList.remove('hidden');
         const mg = state.mocGio.find(m => m.id == mocGioId);
         if (mg) {
             document.getElementById('mocGioId').value = mg.id;
@@ -161,7 +161,7 @@ export function showMocGioModal(mocGioId = null) {
         }
     } else {
         title.textContent = 'Thêm Mốc giờ mới';
-        isActiveGroup.style.display = 'none';
+        isActiveGroup.classList.add('hidden');
         const maxThuTu = state.mocGio.length > 0 ? Math.max(...state.mocGio.map(m => m.thu_tu)) : 0;
         document.getElementById('mocGioThuTu').value = maxThuTu + 1;
         const lastMoc = state.mocGio[state.mocGio.length - 1];

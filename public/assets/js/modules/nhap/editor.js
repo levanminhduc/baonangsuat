@@ -66,7 +66,7 @@ export const editorMethods = {
         const footer = document.getElementById('gridFooter');
         if (footer) {
             footer.innerHTML = '';
-            footer.style.display = 'none';
+            footer.classList.add('hidden');
         }
 
         bindInfoToggle(info);

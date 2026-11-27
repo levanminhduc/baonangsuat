@@ -32,7 +32,7 @@ function tienDo(soLuong, khac, thanhPham) {
 }
 
 function conLaiHtml(td) {
-    const warn = td.vuot > 0 ? ` <span style="color: var(--bns-warning)">(vượt ${escapeHtml(formatSoLuong(td.vuot))})</span>` : '';
+    const warn = td.vuot > 0 ? ` <span class="bns-vuot">(vượt ${escapeHtml(formatSoLuong(td.vuot))})</span>` : '';
     return escapeHtml(td.conLai) + warn;
 }
 

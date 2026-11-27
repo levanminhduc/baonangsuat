@@ -1,5 +1,5 @@
 import { fetchCsrfToken, api } from './modules/api.js';
-import { showLoading, hideLoading, showToast, updateStatusBar, escapeHtml } from './modules/utils.js';
+import { showLoading, hideLoading, showToast, updateStatusBar } from './modules/utils.js';
 import { GridManager } from './modules/grid.js';
 import { HistoryModule } from './modules/history.js';
 import { Router } from './modules/router.js';
@@ -151,23 +151,6 @@ class NangSuatApp {
             backBtn.addEventListener('click', () => this.showReportList());
         }
 
-        // Tab events - Use Router Navigate
-        const tabInput = document.getElementById('tabInput');
-        const tabHistory = document.getElementById('tabHistory');
-
-        if (tabInput) {
-            tabInput.addEventListener('click', (e) => {
-                e.preventDefault();
-                this.router.navigate('/nhap-bao-cao');
-            });
-        }
-        if (tabHistory) {
-            tabHistory.addEventListener('click', (e) => {
-                e.preventDefault();
-                this.router.navigate('/lich-su');
-            });
-        }
-        
         document.addEventListener('keydown', (e) => this.handleGlobalKeyDown(e));
     }
     
@@ -177,16 +160,10 @@ class NangSuatApp {
             const response = await api('GET', '/context');
             if (response.success) {
                 this.context = response.data;
-                this.renderHeader(response.data);
                 
                 this.updateCreateButtonVisibility();
                 
                 if (this.context.can_view_history) {
-                    const tabHistory = document.getElementById('tabHistory');
-                    const mainTabs = document.getElementById('mainTabs');
-                    if (tabHistory) tabHistory.classList.remove('hidden');
-                    if (mainTabs) mainTabs.classList.remove('hidden');
-                    
                     if (!this.historyModule) {
                         this.historyModule = new HistoryModule(this);
                     }
@@ -202,40 +179,21 @@ class NangSuatApp {
     }
 
     switchMainTab(tabName) {
-        const tabInput = document.getElementById('tabInput');
-        const tabHistory = document.getElementById('tabHistory');
         const contentInput = document.getElementById('tabContentInput');
         const contentHistory = document.getElementById('tabContentHistory');
 
         if (tabName === 'input') {
-            tabInput.classList.add('active', 'border-primary', 'text-primary');
-            tabInput.classList.remove('border-transparent', 'text-gray-500');
-            tabHistory.classList.remove('active', 'border-primary', 'text-primary');
-            tabHistory.classList.add('border-transparent', 'text-gray-500');
-            
             contentInput.classList.remove('hidden');
             contentHistory.classList.add('hidden');
             if (this.baoCao) this.renderAppBar();
             else this.resetAppBar();
         } else if (tabName === 'history') {
-            tabHistory.classList.add('active', 'border-primary', 'text-primary');
-            tabHistory.classList.remove('border-transparent', 'text-gray-500');
-            tabInput.classList.remove('active', 'border-primary', 'text-primary');
-            tabInput.classList.add('border-transparent', 'text-gray-500');
-            
             contentHistory.classList.remove('hidden');
             contentInput.classList.add('hidden');
             this.resetAppBar();
         }
     }
     
-    renderHeader(context) {
-        const userInfo = document.querySelector('.user-info');
-        if (userInfo && context.session) {
-            userInfo.innerHTML = `${escapeHtml(context.session.ho_ten)} (${escapeHtml(context.session.line_ten || 'User')})`;
-        }
-    }
-
     handleGlobalKeyDown(e) {
         if (e.ctrlKey && e.key === 's') {
             e.preventDefault();

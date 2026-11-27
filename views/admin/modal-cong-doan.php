@@ -23,7 +23,7 @@
                     <label for="laCongDoanThanhPham" class="text-sm font-medium text-gray-700 cursor-pointer select-none">Là công đoạn thành phẩm</label>
                 </div>
             </div>
-            <div class="form-group" id="congDoanIsActiveGroup" style="display:none">
+            <div class="form-group hidden" id="congDoanIsActiveGroup">
                 <div class="flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" id="congDoanIsActive" name="is_active" checked class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary">
                     <label for="congDoanIsActive" class="text-sm font-medium text-gray-700 cursor-pointer select-none">Đang hoạt động</label>

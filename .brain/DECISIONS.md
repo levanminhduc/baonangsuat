@@ -71,3 +71,18 @@ Rejected: script thường + global.
 Date: 2026-11-26 · Status: Active · Scope: views, fe-app, fe-chart · From: F-018
 Why: CSP `script-src 'self'` chặn `window.appConfig = {...}` inline; JSON qua `json_encode` (JSON_HEX_TAG|JSON_HEX_AMP) không lỗi escape.
 Rejected: script inline gán global.
+
+### D-013 Màu thương hiệu chỉ khai ở `@theme`; biến cũ là bí danh khai tại `:root`
+Date: 2026-11-27 · Status: Active · Scope: css, pages · From: F-019
+Why: một chỗ sửa màu. Bí danh (`--primary-color: var(--color-primary)`, `--bns-primary`) được tính tại `:root` rồi mới kế thừa, nên `body.theme-no-line` chỉ đổi utility `primary`, thanh trên/nút/tiêu đề no-line giữ xanh đậm như cũ.
+Rejected: thay thẳng `var(--primary-color)` bằng `var(--color-primary)` (no-line đổi tông cả trang); bỏ `theme-no-line` (trái F-016).
+
+### D-014 Một `.hidden { display: none !important }` trong `src/app.css`, sau utilities; ẩn/hiện chỉ bằng class `hidden`
+Date: 2026-11-27 · Status: Active · Scope: css, fe-app, fe-admin, fe-chart, views · From: F-019
+Why: nhiều phần tử mang cả `hidden` lẫn `flex`; bộ nén gộp rule cùng selector và làm mất `!important` nếu khai nhiều nơi (dist cũ chỉ còn `display:none` thường → rule id thắng, 2 lỗi hiển thị). Hệ quả: `hidden sm:flex` không còn hiện ở ≥640px → dùng `max-sm:hidden`; không `style="display"` / `.style.display`.
+Rejected: chỉ dùng `.hidden` của Tailwind (thứ tự so với `.flex` không bảo đảm); giữ `.hidden` trong CSS tay (bị gộp, mất `!important`).
+
+### D-015 CSP `style-src 'self'`; thay inline style bằng utility, utility thua CSS tay thì thêm rule có tên
+Date: 2026-11-27 · Status: Active · Scope: http, views, fe-app, fe-admin, fe-chart · From: F-019
+Why: đã hết `style=` trong view/JS, duyệt mọi trang + Chart.js không vi phạm. CSS tay không layer và có specificity cao hơn utility (vd. `.report-table td`), nên chỗ utility thua thì khai rule có tên trong file CSS sở hữu component (`.report-table td.is-empty`, `.bns-vuot`), không thêm `!important`.
+Rejected: giữ `'unsafe-inline'`; `!` (important) trên utility.
