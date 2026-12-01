@@ -1,5 +1,5 @@
 const CONTAINER_ID = 'toast-container';
-const CONTAINER_CLASS = 'fixed top-4 right-4 z-[1000] flex flex-col gap-3 pointer-events-none';
+const CONTAINER_CLASS = 'fixed top-4 right-4 z-[1300] flex flex-col gap-3 pointer-events-none';
 
 function getContainer() {
     let container = document.getElementById(CONTAINER_ID);

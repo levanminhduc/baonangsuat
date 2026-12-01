@@ -4,6 +4,15 @@ import { getState, setPresets, setCurrentPresetDetail, setAssignedLines } from '
 import { registerActions } from './actions.js';
 import { renderAssignedLinesSection, bindPresetLinesEvents } from './preset-lines.js';
 
+const ICON_CHECK = '<svg class="inline size-4 text-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Mặc định"><path d="M5 12l5 5L20 7"></path></svg>';
+const ICON_COPY = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="1"></rect><path d="M5 15V5a1 1 0 0 1 1-1h10"></path></svg>';
+const ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>';
+const ICON_DELETE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg>';
+const SUMMARY_TAIL = 'LINE chưa gán bộ riêng sẽ dùng bộ mặc định của ca.';
+const MAX_LINE_NAMES = 3;
+
+let summaryRun = 0;
+
 export async function loadPresets() {
     try {
         const response = await api('GET', '/moc-gio-sets');
@@ -16,31 +25,88 @@ export async function loadPresets() {
     }
 }
 
+function presetLinesText(preset) {
+    if (preset.is_default == 1) return 'Mọi LINE chưa gán riêng';
+    const count = Number(preset.line_count) || 0;
+    return count > 0 ? `${count} LINE` : 'Chưa gán LINE';
+}
+
+function presetRowHtml(preset) {
+    const id = Number(preset.id);
+    const name = escapeHtml(preset.ten_set);
+    const active = preset.is_active == 1;
+    const caText = [preset.ma_ca, preset.ten_ca].filter(Boolean).join(', ');
+    return `
+        <tr>
+            <td class="is-title"><button type="button" class="text-left font-semibold hover:underline cursor-pointer" data-fn="viewPresetDetail" data-args="[${id}]">${name}</button></td>
+            <td class="is-sub">${escapeHtml(caText)}</td>
+            <td class="is-muted" data-label="Các mốc" data-preset-moc="${id}">${Number(preset.moc_gio_count) || 0} mốc</td>
+            <td class="is-muted" data-label="LINE áp dụng" data-preset-lines="${id}">${escapeHtml(presetLinesText(preset))}</td>
+            <td class="is-center is-hide-sm">${preset.is_default == 1 ? ICON_CHECK : '<span class="text-[var(--bns-border-strong)]" aria-label="Không phải mặc định">–</span>'}</td>
+            <td class="is-side"><span class="bns-status ${active ? 'is-on' : 'is-off'}">${active ? 'Đang dùng' : 'Đã tắt'}</span></td>
+            <td class="is-actions">
+                <button type="button" class="bns-button is-icon" data-fn="showCopyPresetModal" data-args="[${id}]" aria-label="Sao chép bộ ${name}" title="Sao chép bộ ${name}">${ICON_COPY}</button>
+                <button type="button" class="bns-button is-icon" data-fn="editPreset" data-args="[${id}]" aria-label="Sửa bộ ${name}" title="Sửa bộ ${name}">${ICON_EDIT}</button>
+                <button type="button" class="bns-button is-icon is-danger max-sm:hidden" data-fn="deletePreset" data-args="[${id}]" aria-label="Xóa bộ ${name}" title="Xóa bộ ${name}">${ICON_DELETE}</button>
+            </td>
+        </tr>`;
+}
+
+function mocRangeText(mocGio) {
+    const sorted = [...mocGio].sort((a, b) => a.thu_tu - b.thu_tu);
+    if (sorted.length === 0) return '0 mốc';
+    const first = String(sorted[0].gio).slice(0, 5);
+    const last = String(sorted[sorted.length - 1].gio).slice(0, 5);
+    return `${sorted.length} mốc, ${first} đến ${last}`;
+}
+
+function lineNamesText(lines) {
+    if (lines.length === 0) return 'Chưa gán LINE';
+    const names = lines.slice(0, MAX_LINE_NAMES).map(l => l.ma_line).join(', ');
+    return lines.length > MAX_LINE_NAMES ? `${names} và ${lines.length - MAX_LINE_NAMES} LINE khác` : names;
+}
+
+async function hydratePresetSummary(preset, run) {
+    const id = Number(preset.id);
+    const [detail, lines] = await Promise.all([
+        api('GET', `/moc-gio-sets/${id}`),
+        preset.is_default == 1 ? Promise.resolve(null) : api('GET', `/moc-gio-sets/${id}/lines`)
+    ]);
+    if (run !== summaryRun) return;
+    const mocCell = document.querySelector(`[data-preset-moc="${id}"]`);
+    if (mocCell && detail.success) mocCell.textContent = mocRangeText(detail.data.moc_gio || []);
+    const lineCell = document.querySelector(`[data-preset-lines="${id}"]`);
+    if (lineCell && lines && lines.success) lineCell.textContent = lineNamesText(lines.data || []);
+}
+
+async function hydratePresetSummaries(presets) {
+    const run = ++summaryRun;
+    for (const preset of presets) {
+        if (run !== summaryRun) return;
+        try {
+            await hydratePresetSummary(preset, run);
+        } catch (error) {
+            continue;
+        }
+    }
+}
+
 export function renderPresetsTable() {
     const state = getState();
     const tbody = document.querySelector('#presetsTable tbody');
     if (!tbody) return;
-    
+
+    const summary = document.getElementById('presetsSummary');
+    if (summary) summary.textContent = `${state.presets.length} bộ mốc giờ. ${SUMMARY_TAIL}`;
+
     if (state.presets.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="6" class="text-center">Chưa có preset nào</td></tr>';
+        summaryRun++;
+        tbody.innerHTML = '<tr><td colspan="7" class="is-empty">Chưa có bộ mốc giờ nào. Nhấn "Thêm bộ mốc giờ" để tạo.</td></tr>';
         return;
     }
-    
-    tbody.innerHTML = state.presets.map(preset => `
-        <tr>
-            <td>${preset.id}</td>
-            <td>${escapeHtml(preset.ten_set)}</td>
-            <td>${escapeHtml(preset.ma_ca || '')} - ${escapeHtml(preset.ten_ca || '')}</td>
-            <td><span class="status-badge ${preset.is_default == 1 ? 'status-approved' : 'status-draft'}">${preset.is_default == 1 ? 'Có' : 'Không'}</span></td>
-            <td><span class="status-badge ${preset.is_active == 1 ? 'status-approved' : 'status-locked'}">${preset.is_active == 1 ? 'Hoạt động' : 'Tắt'}</span></td>
-            <td>
-                <button class="btn btn-sm btn-secondary" data-fn="viewPresetDetail" data-args="[${preset.id}]">Chi tiết</button>
-                <button class="btn btn-sm btn-primary" data-fn="editPreset" data-args="[${preset.id}]">Sửa</button>
-                <button class="btn btn-sm btn-info" data-fn="showCopyPresetModal" data-args="[${preset.id}]">Copy</button>
-                <button class="btn btn-sm btn-danger" data-fn="deletePreset" data-args="[${preset.id}]">Xóa</button>
-            </td>
-        </tr>
-    `).join('');
+
+    tbody.innerHTML = state.presets.map(presetRowHtml).join('');
+    hydratePresetSummaries(state.presets);
 }
 
 export function showPresetModal(presetId = null) {
@@ -52,7 +118,8 @@ export function showPresetModal(presetId = null) {
     const form = document.getElementById('presetForm');
     const isActiveGroup = document.getElementById('presetIsActiveGroup');
     const caSelect = document.getElementById('presetCaSelect');
-    
+    const deleteBtn = document.getElementById('presetDeleteBtn');
+
     form.reset();
     document.getElementById('presetId').value = '';
     
@@ -62,8 +129,10 @@ export function showPresetModal(presetId = null) {
         ).join('');
     
     if (presetId) {
-        title.textContent = 'Sửa Preset';
+        title.textContent = 'Sửa bộ mốc giờ';
         isActiveGroup.classList.remove('hidden');
+        deleteBtn.classList.remove('hidden');
+        deleteBtn.dataset.args = JSON.stringify([Number(presetId)]);
         const preset = state.presets.find(p => p.id == presetId);
         if (preset) {
             document.getElementById('presetId').value = preset.id;
@@ -73,8 +142,10 @@ export function showPresetModal(presetId = null) {
             document.getElementById('presetIsActive').checked = preset.is_active == 1;
         }
     } else {
-        title.textContent = 'Thêm Preset mới';
+        title.textContent = 'Thêm bộ mốc giờ';
         isActiveGroup.classList.add('hidden');
+        deleteBtn.classList.add('hidden');
+        delete deleteBtn.dataset.args;
     }
     
     modal.classList.remove('hidden');
@@ -179,7 +250,8 @@ export function deletePreset(presetId) {
             const response = await api('DELETE', `/moc-gio-sets/${presetId}`);
             if (response.success) {
                 showToast(response.message, 'success');
-                
+                closeModal('presetModal');
+
                 const index = state.presets.findIndex(p => p.id == presetId);
                 if (index !== -1) {
                     state.presets.splice(index, 1);
@@ -232,15 +304,14 @@ export function renderPresetDetailModal() {
     if (mocGioContainer) {
         const mocGios = state.currentPresetDetail.moc_gio || [];
         if (mocGios.length === 0) {
-            mocGioContainer.innerHTML = '<p class="text-gray-500 italic w-full">Chưa có mốc giờ nào được thiết lập. Vui lòng thêm mốc giờ trong phần quản lý Mốc giờ.</p>';
+            mocGioContainer.innerHTML = '<p class="w-full text-[13px] text-[var(--bns-muted)]">Chưa có mốc giờ nào được thiết lập. Vui lòng thêm mốc giờ trong phần quản lý Mốc giờ.</p>';
         } else {
             mocGios.sort((a, b) => a.thu_tu - b.thu_tu);
-            
+
             mocGioContainer.innerHTML = mocGios.map(mg => `
-                <div class="px-3 py-1 bg-blue-50 text-blue-700 rounded-full text-sm font-medium border border-blue-100 flex items-center gap-2 shadow-sm">
-                    <span class="font-bold">${escapeHtml(mg.gio)}</span>
-                    <span class="text-blue-300">|</span>
-                    <span class="text-gray-600 text-xs" title="Phút lũy kế">${mg.so_phut_hieu_dung_luy_ke}p</span>
+                <div class="flex items-center gap-2 rounded-xs border border-[var(--bns-border)] px-2.5 py-1 text-[13px]">
+                    <span class="font-semibold">${escapeHtml(mg.gio)}</span>
+                    <span class="text-[var(--bns-muted)]" title="Phút lũy kế">${Number(mg.so_phut_hieu_dung_luy_ke)} phút</span>
                 </div>
             `).join('');
         }
@@ -257,10 +328,10 @@ export function bindEvents() {
         presetForm.addEventListener('submit', handlePresetSubmit);
     }
     
-    const addPresetBtn = document.getElementById('addPresetBtn');
-    if (addPresetBtn) {
-        addPresetBtn.addEventListener('click', () => showPresetModal());
-    }
+    ['addPresetBtn', 'addPresetBtnMobile'].forEach(id => {
+        const btn = document.getElementById(id);
+        if (btn) btn.addEventListener('click', () => showPresetModal());
+    });
 
     bindPresetLinesEvents(renderPresetsTable);
 }

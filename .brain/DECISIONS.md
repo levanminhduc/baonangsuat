@@ -86,3 +86,23 @@ Rejected: chỉ dùng `.hidden` của Tailwind (thứ tự so với `.flex` khô
 Date: 2026-11-27 · Status: Active · Scope: http, views, fe-app, fe-admin, fe-chart · From: F-019
 Why: đã hết `style=` trong view/JS, duyệt mọi trang + Chart.js không vi phạm. CSS tay không layer và có specificity cao hơn utility (vd. `.report-table td`), nên chỗ utility thua thì khai rule có tên trong file CSS sở hữu component (`.report-table td.is-empty`, `.bns-vuot`), không thêm `!important`.
 Rejected: giữ `'unsafe-inline'`; `!` (important) trên utility.
+
+### D-016 Sidebar phẳng tối đa 7–8 mục; màn quản trị gom 3 nhóm, mỗi nhóm một thanh tab trong trang
+Date: 2026-11-28 · Status: Active · Scope: pages, fe-admin, navbar · From: F-021
+Why: 13 mục phẳng quá nhiều; nhóm đóng mở thêm một lần bấm và trạng thái khó nhớ. Nhóm: Danh mục, Người dùng, Nhập hàng loạt (`views/partials/admin-tabs.php`); URL hash từng màn giữ nguyên.
+Rejected: 13 mục phẳng; nhóm đóng mở (bns-group).
+
+### D-017 "Native mức nhẹ": một bộ style, khác biệt theo bề rộng màn hình
+Date: 2026-11-28 · Status: Active · Scope: css, views · From: F-021
+Why: dưới 640px bảng thành danh sách, hộp thoại thành sheet đáy (≤90% màn hình), nút chính xuống thanh đáy, vùng chạm 44px; cùng một markup, khác bằng media query (không trùng form, trùng id).
+Rejected: hai bộ style iOS / Android; hai markup cho hộp thoại và sheet.
+
+### D-018 Thành phần giao diện mới mang tiền tố `bns-` trong `ui.css`; class cũ chỉ còn ở trang chưa dựng lại
+Date: 2026-11-28 · Status: Active · Scope: css, fe-admin, views · From: F-021
+Why: sửa đè `.btn`/`.modal` sẽ đổi luôn màn nhập và biểu đồ; viết toàn utility thì HTML sinh từ JS lặp chuỗi class dài. `ui.css` không layer, import ngay sau `admin.css`: rule một class thắng preflight, utility (sau, cùng specificity) thắng nó. Mỗi selector khai một lần. Bo góc 2px.
+Rejected: sửa đè class cũ; toàn utility trong view.
+
+### D-019 Chuyển trang bằng `@view-transition { navigation: auto }`, giữ ba trang PHP
+Date: 2026-11-28 · Status: Active · Scope: css, pages · From: F-021
+Why: tăng cường dần, không cần JS: Chrome/Edge 126+, Safari 18.2+ có hiệu ứng, Firefox điều hướng thường. Rule nằm trong `@media (prefers-reduced-motion: no-preference)`, đúng một lần trong dist (test khoá); `view-transition-name` cho `.bns-sidebar`, `.bns-appbar`.
+Rejected: SPA một trang (viết lại router và cách nạp script của ba trang).

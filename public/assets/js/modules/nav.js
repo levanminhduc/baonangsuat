@@ -20,9 +20,6 @@ export function setActiveNav(key, updateTitle) {
             a.removeAttribute('aria-current');
         }
     });
-    document.querySelectorAll('[data-bns-group]').forEach(btn => {
-        btn.classList.toggle('is-active', !!activeLink && btn.nextElementSibling.contains(activeLink));
-    });
     if (updateTitle && activeLink && titleEl) {
         titleEl.textContent = activeLink.dataset.title;
     }
@@ -33,16 +30,6 @@ function bindSidebar() {
     document.querySelectorAll('[data-bns-close]').forEach(el => el.addEventListener('click', () => setMenuOpen(false)));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpen(false); });
     document.querySelectorAll('.bns-nav-link').forEach(a => a.addEventListener('click', () => setMenuOpen(false)));
-
-    document.querySelectorAll('[data-bns-group]').forEach(btn => {
-        btn.addEventListener('click', () => {
-            const groupBody = btn.nextElementSibling;
-            const open = btn.getAttribute('aria-expanded') === 'true';
-            btn.setAttribute('aria-expanded', String(!open));
-            groupBody.toggleAttribute('data-closed', open);
-            groupBody.inert = open;
-        });
-    });
 
     const collapseBtn = document.querySelector('[data-bns-collapse]');
     if (collapseBtn) {

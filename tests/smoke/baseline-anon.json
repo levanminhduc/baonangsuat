@@ -117,7 +117,7 @@
             "content-type": "text/css"
         },
         "body": {
-            "sha1": "988af3e42e326adefdcc78d72aaf7e1717b792a4"
+            "sha1": "815d64c72d5b9f24996d6271ea3b25f1551e2fd4"
         }
     },
     "GET /assets/css/admin.css": {
@@ -126,7 +126,7 @@
             "content-type": "text/css"
         },
         "body": {
-            "sha1": "bc5448cc056fda01891d972213a117b1d6574962"
+            "sha1": "da39a3ee5e6b4b0d3255bfef95601890afd80709"
         }
     },
     "GET /assets/js/app.js": {
@@ -162,7 +162,7 @@
             "content-type": "text/css"
         },
         "body": {
-            "sha1": "4b61e33a3b117bbf21234bfecfae35bfc8e15972"
+            "sha1": "20abfd8aca48d1705e2c1f2df6dba7b3ccbe5d55"
         }
     },
     "GET /assets/vendor/chart.umd.min.js": {

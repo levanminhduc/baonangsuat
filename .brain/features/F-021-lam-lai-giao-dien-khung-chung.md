@@ -1,5 +1,5 @@
 # F-021 Làm lại giao diện: khung chung, sidebar 7 mục, trang quản lý, chuyển động
-Status: APPROVED   <!-- người dùng duyệt 2026-11-27. DOC = chỉ giữ làm tài liệu, không chạy -->
+Status: DONE   <!-- người dùng duyệt 2026-11-27. DOC = chỉ giữ làm tài liệu, không chạy -->
 Related: F-019 depends on (một nguồn token, một cách ẩn, không còn `style=`) · F-016 extends (bundle Tailwind v4, D-005) · F-018 extends (data-fn, CSP) · F-020 đi sau (S13–S16 của F-020 dựng trên khung này)
 Complexity: hard   <!-- refactor giao diện lớn: 12 view tab, 12 modal, 13 module admin, navbar, CSS chung -->
 Risk: normal
@@ -83,7 +83,7 @@ Sidebar quản trị có 4 nhóm đóng mở với 12 mục (`views/partials/nav
 ## 5. Overlap check
 | Việc liên quan | Chồng ở đâu | Quyết định |
 |---|---|---|
-| F-019 (APPROVED, chưa chạy) | Cùng `style.css`, `admin.css`, `layout.css`, `views/admin/*`, `modules/admin/*.js`; F-019 gom token và bỏ `style=` | F-019 phải DONE trước S2. F-021 dùng token `var(--color-*)` và `.hidden` của F-019, không khai màu mới ngoài `@theme` |
+| F-019 (DONE 793ad2f; Amended 2026-11-27: `.hidden` có `!important` nên "ẩn dưới 640px" viết `max-sm:hidden`, không `hidden sm:flex`; CSP `style-src 'self'` + `css_structure_test` cấm `style=` và `.style.display`, vị trí vạch chân tab đặt bằng `style.setProperty`; utility thua CSS tay thì thêm rule có tên — D-014, D-015) | Cùng `style.css`, `admin.css`, `layout.css`, `views/admin/*`, `modules/admin/*.js`; F-019 gom token và bỏ `style=` | F-019 phải DONE trước S2. F-021 dùng token `var(--color-*)` và `.hidden` của F-019, không khai màu mới ngoài `@theme` |
 | F-019 AC "computed style trước/sau giống nhau" | F-021 cố ý đổi giao diện | Cổng computed-style của F-019 không áp cho F-021; thay bằng so ảnh chụp với mockup (mục 8) |
 | F-020 (DRAFT) S13 gỡ tab `po-subart`, thêm link "Cấu hình PO" ở navbar.php:82 | Cùng `navbar.php`, `admin.js`, `views/admin.php` | F-021 chạy trước S13–S16 của F-020. F-021 để nguyên tab `po-subart` trong nhóm Danh mục (tab thứ 5, giữ giao diện cũ bọc trong khung mới) cho tới khi F-020 gỡ. F-020 S13–S16 dùng thành phần `bns-*` của `ui.css` |
 | F-020 S12 (bulk-create có PO), S8 (quyền `cau_hinh_po`) | Mockup "Ql Tao Hang Loat", "Ql Quyen" đã vẽ sẵn ô PO và cột Cấu hình PO | F-021 không thêm hai thứ này; chừa chỗ trong lưới |
@@ -110,6 +110,7 @@ Done when: `php tests/php/run.php ui_structure` chạy được và FAIL vì ch�
 
 ### S2 [opus] Bộ thành phần `ui.css` + chuyển động
 Files: `public/assets/css/ui.css` (mới), `public/assets/tailwind/src/app.css`, `public/assets/css/layout.css`.
+Amended 2026-11-27 (S2): `.bns-btn`, `.bns-field`, `.bns-dot`, `.bns-label` đã có nghĩa khác trong `entry.css`/`layout.css` (màn nhập) → bộ mới dùng tên `bns-button`, `bns-form-field` + `bns-input`; tên đầy đủ xem khối S2 trong báo cáo.
 Do: viết `bns-btn` (primary / ghost / icon), `bns-field`, `bns-select`, `bns-search`, `bns-table` (kẻ dòng; < 640px thành danh sách), `bns-status`, `bns-switch`, `bns-check`, `bns-tabs` (vạch chân dùng biến `--tab-x`, `--tab-w`), `bns-toolbar`, `bns-dialog` (giữa màn ≥ 640px, sheet đáy < 640px, có `@starting-style` cho lúc mở), `bns-skeleton`, `bns-bottom-bar`; khối `@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }`; `view-transition-name` cho `.bns-sidebar`, `.bns-appbar`. Màu chỉ qua `var(--color-*)` / `var(--bns-*)`. Vì sao orchestrator: quyết định tên và ranh giới của bộ thành phần mà mọi bước sau và F-020 dựa vào; phải khớp cascade D-005.
 Phụ thuộc: F-019 DONE.
 Done when: build `tools\build-css.bat` không lỗi; `rg -c "@view-transition" public/assets/tailwind/dist/app.css` = 1 (AC8); một trang thử trong `.scratch/` (không commit) hiện đủ thành phần ở 1440px và 390px khớp artboard "Ql Line Desktop", "Ql Line Mobile", "Ql Sua Line Mobile".
@@ -132,6 +133,7 @@ Done when: test AC4 PASS cho ba tab; thêm/sửa/xóa LINE, gán/gỡ LINE, bậ
 ### S6 [sonnet] Dựng lại nhóm Danh mục: Mã hàng, Công đoạn, Routing
 Files: `tab-ma-hang.php`, `tab-cong-doan.php`, `tab-routing.php`, `modal-ma-hang.php`, `modal-cong-doan.php`, `modal-routing.php`, `modules/admin/ma-hang.js`, `cong-doan.js`, `routing.js`.
 Do: theo "Ql Ma Hang Desktop", "Ql Cong Doan Desktop", "Ql Routing Desktop". Routing: cột trái danh sách mã hàng có ô tìm (thay `#routingMaHangSelect`; giữ `<select>` ẩn nếu module khác đọc nó — kiểm bằng `rg -n "routingMaHangSelect" public/assets/js`), cột phải bảng công đoạn; < 640px hai cột xếp dọc, danh sách mã hàng thành ô chọn. Không thêm kéo-thả đổi thứ tự (mockup vẽ tay nắm; chỉ làm nếu `routing.js` đã có đổi thứ tự — nếu chưa có thì bỏ tay nắm và ghi BACKLOG).
+Amended 2026-11-27 (S1): AC4/AC6 quét cả `views/admin/tab-po-subart.php`, `modal-po-subart*.php` (nếu có) và `modules/admin/po-subart.js` → bước này đổi class cũ ở các file đó sang `bns-*` tương ứng (giữ bố cục và chức năng, F-020 sẽ gỡ tab).
 Done when: test AC4 PASS cho ba tab; thêm/sửa/xóa mã hàng, công đoạn, dòng routing thử tay chạy như trước.
 
 ### S7 [sonnet] Dựng lại Mốc giờ (bộ mốc giờ + màn cũ)

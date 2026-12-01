@@ -19,7 +19,7 @@
 .bns-entry-card {
     flex-shrink: 0; /* #editorContainer là flex cột (style.css): không cho thẻ co lại cắt danh sách mobile */
     border: 1px solid var(--bns-border);
-    border-radius: 6px;
+    border-radius: 2px;
     background: var(--bns-surface);
     color: var(--bns-fg);
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -32,7 +32,7 @@
     align-items: center;
     height: 22px;
     padding: 0 7px;
-    border-radius: 4px;
+    border-radius: 2px;
     font-size: 12px;
     font-weight: 500;
     white-space: nowrap;
@@ -52,7 +52,7 @@
     width: 56px;
     padding: 0 6px;
     border: 1px solid var(--bns-border-strong);
-    border-radius: 4px;
+    border-radius: 2px;
     background: var(--bns-surface);
     color: var(--bns-fg);
     font: inherit;
@@ -125,7 +125,7 @@
     height: 32px;
     padding: 0 12px;
     border: 1px solid var(--bns-border-strong);
-    border-radius: 6px;
+    border-radius: 2px;
     background: var(--bns-surface);
     color: var(--bns-fg);
     font: inherit;
@@ -163,7 +163,7 @@
     height: 32px;
     padding: 0 12px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 2px;
     background: #fff;
     color: var(--bns-primary);
     font: inherit;
@@ -231,7 +231,7 @@ body[data-bns-editing] #bnsPageTitle, body[data-bns-editing] #navCreateReportBtn
     height: 30px;
     padding: 0 7px;
     border: 1px solid var(--bns-border);
-    border-radius: 4px;
+    border-radius: 2px;
     background: var(--bns-surface);
     color: var(--bns-fg);
     font: inherit;
@@ -276,7 +276,7 @@ body[data-bns-editing] #bnsPageTitle, body[data-bns-editing] #navCreateReportBtn
     min-width: 52px;
     padding: 0 8px;
     border: 1px solid var(--bns-border);
-    border-radius: 6px;
+    border-radius: 2px;
     background: var(--bns-surface);
     color: var(--bns-muted);
     font: inherit;
@@ -306,7 +306,7 @@ body[data-bns-editing] #bnsPageTitle, body[data-bns-editing] #navCreateReportBtn
     height: 40px;
     padding: 0 10px;
     border: 1px solid var(--bns-border-strong);
-    border-radius: 4px;
+    border-radius: 2px;
     background: var(--bns-surface);
     color: var(--bns-fg);
     font: inherit;

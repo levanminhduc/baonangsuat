@@ -3,6 +3,8 @@ import { escapeHtml, showToast, closeModal, showConfirmModal } from '../utils.js
 import { getState, setUserLines, setUserLineFilterLineId } from './state.js';
 import { registerActions } from './actions.js';
 
+const ICON_DELETE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg>';
+
 export async function loadUserLines() {
     try {
         const response = await api('GET', '/admin/user-lines');
@@ -23,20 +25,27 @@ export function renderUserLinesTable() {
     if (state.userLineFilterLineId) {
         filteredData = state.userLines.filter(ul => ul.line_id == state.userLineFilterLineId);
     }
-    
+    const term = document.getElementById('userLinesSearch').value.toLowerCase().trim();
+    if (term) {
+        filteredData = filteredData.filter(ul => `${ul.ma_nv} ${ul.ho_ten || ''}`.toLowerCase().includes(term));
+    }
+
+    document.getElementById('userLinesSummary').textContent = `${state.userLines.length} lượt gán. Một người có thể phụ trách nhiều LINE.`;
+    document.getElementById('userLinesFoot').textContent = `${filteredData.length} dòng`;
+
     if (filteredData.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="text-center">Chưa có mapping nào</td></tr>';
+        tbody.innerHTML = `<tr><td colspan="5" class="is-empty">${state.userLines.length === 0 ? 'Chưa có lượt gán nào' : 'Không có lượt gán phù hợp'}</td></tr>`;
         return;
     }
-    
+
     tbody.innerHTML = filteredData.map(ul => `
         <tr>
-            <td>${escapeHtml(ul.ma_nv)}</td>
-            <td>${escapeHtml(ul.ho_ten || '-')}</td>
-            <td>${escapeHtml(ul.ma_line)}</td>
-            <td>${escapeHtml(ul.ten_line)}</td>
-            <td>
-                <button class="btn btn-sm btn-danger" data-fn="deleteUserLine" data-args="${escapeHtml(JSON.stringify([ul.ma_nv, ul.line_id]))}">Xóa</button>
+            <td class="is-sub" data-label="Mã NV">${escapeHtml(ul.ma_nv)}</td>
+            <td class="is-title max-sm:-order-1">${escapeHtml(ul.ho_ten || '-')}</td>
+            <td class="is-side">${escapeHtml(ul.ma_line)}</td>
+            <td class="is-hide-sm">${escapeHtml(ul.ten_line)}</td>
+            <td class="is-actions">
+                <button type="button" class="bns-button is-icon is-danger" data-fn="deleteUserLine" data-args="${escapeHtml(JSON.stringify([ul.ma_nv, ul.line_id]))}" aria-label="Gỡ LINE ${escapeHtml(ul.ma_line)} của ${escapeHtml(ul.ma_nv)}" title="Gỡ LINE ${escapeHtml(ul.ma_line)} của ${escapeHtml(ul.ma_nv)}">${ICON_DELETE}</button>
             </td>
         </tr>
     `).join('');
@@ -58,7 +67,7 @@ export function updateUserLineFilterSelect() {
         console.warn('Lines not loaded yet for user-lines filter');
     }
     
-    select.innerHTML = '<option value="">-- Tất cả LINE --</option>' +
+    select.innerHTML = '<option value="">Tất cả LINE</option>' +
         state.lines.map(l =>
             `<option value="${l.id}">${escapeHtml(l.ma_line)} - ${escapeHtml(l.ten_line)}</option>`
         ).join('');
@@ -159,7 +168,10 @@ export function deleteUserLine(ma_nv, line_id) {
 }
 
 export function bindEvents() {
-    document.getElementById('addUserLineBtn').addEventListener('click', () => showUserLineModal());
+    document.querySelectorAll('#addUserLineBtn, #addUserLineBarBtn').forEach(btn => {
+        btn.addEventListener('click', () => showUserLineModal());
+    });
+    document.getElementById('userLinesSearch').addEventListener('input', renderUserLinesTable);
     document.getElementById('userLineForm').addEventListener('submit', handleUserLineSubmit);
     document.getElementById('userLineFilterLine').addEventListener('change', handleUserLineFilterChange);
     document.getElementById('userSearchInput').addEventListener('input', handleUserSearch);

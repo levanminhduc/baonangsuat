@@ -14,13 +14,13 @@ $page = [
     <div class="app-container">
         <div class="px-4 sm:px-6 lg:px-8 py-6">
         <!-- Filter Section -->
-        <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+        <div class="bg-white rounded-sm shadow-sm p-4 mb-6">
             <h2 class="text-lg font-semibold text-gray-800 mb-4">Bộ lọc</h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <!-- LINE Filter -->
                 <div>
                     <label for="filterLine" class="block text-sm font-medium text-gray-700 mb-1">LINE</label>
-                    <select id="filterLine" class="filter-select w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-white" <?php echo !$isAdmin ? 'disabled' : ''; ?>>
+                    <select id="filterLine" class="filter-select w-full px-3 py-2 border border-gray-300 rounded-sm focus:ring-2 focus:ring-primary focus:border-primary bg-white" <?php echo !$isAdmin ? 'disabled' : ''; ?>>
                         <?php if (!$isAdmin): ?>
                             <option value="<?php echo $session['line_id']; ?>"><?php echo htmlspecialchars($session['line_ten']); ?></option>
                         <?php else: ?>
@@ -32,13 +32,13 @@ $page = [
                 <!-- Date Filter -->
                 <div>
                     <label for="filterDate" class="block text-sm font-medium text-gray-700 mb-1">Ngày</label>
-                    <input type="date" id="filterDate" value="<?php echo date('Y-m-d'); ?>" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary">
+                    <input type="date" id="filterDate" value="<?php echo date('Y-m-d'); ?>" class="w-full px-3 py-2 border border-gray-300 rounded-sm focus:ring-2 focus:ring-primary focus:border-primary">
                 </div>
                 
                 <!-- Mã hàng Filter -->
                 <div>
                     <label for="filterMaHang" class="block text-sm font-medium text-gray-700 mb-1">Mã hàng</label>
-                    <select id="filterMaHang" class="filter-select w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary bg-white">
+                    <select id="filterMaHang" class="filter-select w-full px-3 py-2 border border-gray-300 rounded-sm focus:ring-2 focus:ring-primary focus:border-primary bg-white">
                         <option value="">-- Chọn mã hàng --</option>
                     </select>
                 </div>
@@ -48,7 +48,7 @@ $page = [
                 
                 <!-- Load Button -->
                 <div class="flex items-end">
-                    <button id="loadChartBtn" class="w-full sm:w-auto px-6 py-2 bg-primary hover:bg-primary-dark text-white font-medium rounded-lg transition-colors flex items-center justify-center gap-2">
+                    <button id="loadChartBtn" class="w-full sm:w-auto px-6 py-2 bg-primary hover:bg-primary-dark text-white font-medium rounded-sm transition-colors flex items-center justify-center gap-2">
                         <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                         </svg>
@@ -59,7 +59,7 @@ $page = [
         </div>
         
         <!-- Loading State -->
-        <div id="loadingState" class="hidden bg-white rounded-lg shadow-sm p-8 mb-6">
+        <div id="loadingState" class="hidden bg-white rounded-sm shadow-sm p-8 mb-6">
             <div class="flex flex-col items-center justify-center">
                 <div class="loading-spinner mb-4"></div>
                 <p class="text-gray-600">Đang tải dữ liệu...</p>
@@ -67,7 +67,7 @@ $page = [
         </div>
         
         <!-- No Data State -->
-        <div id="noDataState" class="hidden bg-white rounded-lg shadow-sm p-8 mb-6">
+        <div id="noDataState" class="hidden bg-white rounded-sm shadow-sm p-8 mb-6">
             <div class="flex flex-col items-center justify-center text-gray-500">
                 <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -80,7 +80,7 @@ $page = [
         <!-- Chart Section -->
         <div id="chartSection" class="">
             <!-- Report Info Header -->
-            <div id="reportInfo" class="bg-white rounded-lg shadow-sm p-4 mb-6">
+            <div id="reportInfo" class="bg-white rounded-sm shadow-sm p-4 mb-6">
                 <div class="flex flex-wrap items-center gap-4 text-sm">
                     <div class="flex items-center gap-2">
                         <span class="text-gray-500">LINE:</span>
@@ -107,19 +107,19 @@ $page = [
             
             <!-- Summary Cards -->
             <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-                <div class="summary-card bg-white rounded-lg shadow-sm p-4">
+                <div class="summary-card bg-white rounded-sm shadow-sm p-4">
                     <p class="text-sm text-gray-500 mb-1">Chỉ tiêu lũy kế</p>
                     <p id="summaryChiTieu" class="text-2xl font-bold text-blue-600">-</p>
                 </div>
-                <div class="summary-card bg-white rounded-lg shadow-sm p-4">
+                <div class="summary-card bg-white rounded-sm shadow-sm p-4">
                     <p class="text-sm text-gray-500 mb-1">Thực tế lũy kế</p>
                     <p id="summaryThucTe" class="text-2xl font-bold text-green-600">-</p>
                 </div>
-                <div class="summary-card bg-white rounded-lg shadow-sm p-4">
+                <div class="summary-card bg-white rounded-sm shadow-sm p-4">
                     <p class="text-sm text-gray-500 mb-1">Chênh lệch</p>
                     <p id="summaryChenhLech" class="text-2xl font-bold">-</p>
                 </div>
-                <div class="summary-card bg-white rounded-lg shadow-sm p-4">
+                <div class="summary-card bg-white rounded-sm shadow-sm p-4">
                     <p class="text-sm text-gray-500 mb-1">Tỷ lệ hoàn thành</p>
                     <p id="summaryTyLe" class="text-2xl font-bold">-</p>
                 </div>
@@ -127,9 +127,9 @@ $page = [
             
             <!-- View Toggle (temporarily hidden - show only Theo công đoạn view) -->
             <div class="flex justify-center mb-4 hidden">
-                <div class="inline-flex rounded-lg border border-gray-200 bg-gray-100 p-1">
-                    <button id="btnViewTongQuan" class="px-4 py-2 rounded-md bg-primary text-white text-sm font-medium transition-colors">Tổng quan</button>
-                    <button id="btnViewCongDoan" class="px-4 py-2 rounded-md text-gray-600 hover:bg-gray-200 text-sm font-medium transition-colors">Theo công đoạn</button>
+                <div class="inline-flex rounded-sm border border-gray-200 bg-gray-100 p-1">
+                    <button id="btnViewTongQuan" class="px-4 py-2 rounded-sm bg-primary text-white text-sm font-medium transition-colors">Tổng quan</button>
+                    <button id="btnViewCongDoan" class="px-4 py-2 rounded-sm text-gray-600 hover:bg-gray-200 text-sm font-medium transition-colors">Theo công đoạn</button>
                 </div>
             </div>
             
@@ -137,32 +137,32 @@ $page = [
             <div id="viewTongQuan" class="hidden">
                 <!-- NEW: Chart Type Toggle -->
                 <div class="flex justify-center mb-4">
-                    <div class="inline-flex rounded-lg border border-gray-200 bg-gray-100 p-1">
-                        <button id="btnChartLine" class="chart-type-btn px-4 py-2 rounded-md bg-primary text-white text-sm font-medium transition-colors flex items-center gap-2">
+                    <div class="inline-flex rounded-sm border border-gray-200 bg-gray-100 p-1">
+                        <button id="btnChartLine" class="chart-type-btn px-4 py-2 rounded-sm bg-primary text-white text-sm font-medium transition-colors flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
                             </svg>
                             Đường
                         </button>
-                        <button id="btnChartBar" class="chart-type-btn px-4 py-2 rounded-md text-gray-600 hover:bg-gray-200 text-sm font-medium transition-colors flex items-center gap-2">
+                        <button id="btnChartBar" class="chart-type-btn px-4 py-2 rounded-sm text-gray-600 hover:bg-gray-200 text-sm font-medium transition-colors flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                             </svg>
                             Cột
                         </button>
-                        <button id="btnChartTable" class="chart-type-btn px-4 py-2 rounded-md text-gray-600 hover:bg-gray-200 text-sm font-medium transition-colors flex items-center gap-2">
+                        <button id="btnChartTable" class="chart-type-btn px-4 py-2 rounded-sm text-gray-600 hover:bg-gray-200 text-sm font-medium transition-colors flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                             </svg>
                             Bảng
                         </button>
-                        <button id="btnChartMultiLine" class="chart-type-btn px-4 py-2 rounded-md text-gray-600 hover:bg-gray-200 text-sm font-medium transition-colors flex items-center gap-2">
+                        <button id="btnChartMultiLine" class="chart-type-btn px-4 py-2 rounded-sm text-gray-600 hover:bg-gray-200 text-sm font-medium transition-colors flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                             </svg>
                             Đa công đoạn
                         </button>
-                        <button id="btnChartStacked" class="chart-type-btn px-4 py-2 rounded-md text-gray-600 hover:bg-gray-200 text-sm font-medium transition-colors flex items-center gap-2">
+                        <button id="btnChartStacked" class="chart-type-btn px-4 py-2 rounded-sm text-gray-600 hover:bg-gray-200 text-sm font-medium transition-colors flex items-center gap-2">
                             <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16" />
                             </svg>
@@ -172,14 +172,14 @@ $page = [
                 </div>
                 
                 <!-- Chart Container (for line and bar) -->
-                <div id="tongQuanChartContainer" class="bg-white rounded-lg shadow-sm p-4">
+                <div id="tongQuanChartContainer" class="bg-white rounded-sm shadow-sm p-4">
                     <div class="chart-container">
                         <canvas id="productivityChart"></canvas>
                     </div>
                 </div>
                 
                 <!-- Table Container (hidden by default) -->
-                <div id="tongQuanTableContainer" class="hidden bg-white rounded-lg shadow-sm overflow-x-auto">
+                <div id="tongQuanTableContainer" class="hidden bg-white rounded-sm shadow-sm overflow-x-auto">
                     <table id="tongQuanTable" class="min-w-full text-sm">
                         <thead id="tongQuanTableHead" class="bg-gray-50"></thead>
                         <tbody id="tongQuanTableBody" class="divide-y divide-gray-200"></tbody>
@@ -216,7 +216,7 @@ $page = [
                         <div class="inline-block animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
                         <p class="mt-2 text-gray-600">Đang tải dữ liệu...</p>
                     </div>
-                    <div class="bg-white rounded-lg shadow-sm overflow-x-auto">
+                    <div class="bg-white rounded-sm shadow-sm overflow-x-auto">
                         <table id="tongQuanMatrixTable" class="min-w-full text-sm">
                             <thead id="tongQuanMatrixHead" class="bg-gray-50"></thead>
                             <tbody id="tongQuanMatrixBody" class="divide-y divide-gray-200"></tbody>
@@ -233,7 +233,7 @@ $page = [
             <!-- View: Theo công đoạn (now shown by default) -->
             <div id="viewCongDoan" class="">
                 <!-- Loading state for công đoạn view -->
-                <div id="congDoanLoading" class="hidden bg-white rounded-lg shadow-sm p-8 mb-6">
+                <div id="congDoanLoading" class="hidden bg-white rounded-sm shadow-sm p-8 mb-6">
                     <div class="flex flex-col items-center justify-center">
                         <div class="loading-spinner mb-4"></div>
                         <p class="text-gray-600">Đang tải dữ liệu công đoạn...</p>
@@ -254,7 +254,7 @@ $page = [
                 <!-- Summary View (existing table + bar chart) -->
                 <div id="viewSummary">
                     <!-- Summary Table (hidden - kept for potential future use) -->
-                    <div class="overflow-x-auto mb-6 bg-white rounded-lg shadow-sm hidden">
+                    <div class="overflow-x-auto mb-6 bg-white rounded-sm shadow-sm hidden">
                         <table id="congDoanTable" class="min-w-full">
                             <thead class="bg-gray-50">
                                 <tr>
@@ -271,7 +271,7 @@ $page = [
                     </div>
                     
                     <!-- Bar Chart -->
-                    <div class="bg-white rounded-lg shadow-sm p-4">
+                    <div class="bg-white rounded-sm shadow-sm p-4">
                         <div class="chart-container">
                             <canvas id="congDoanChart"></canvas>
                         </div>
@@ -287,7 +287,7 @@ $page = [
                     <div id="matrixNoData" class="text-center py-8 text-gray-500 hidden">
                         Không có dữ liệu
                     </div>
-                    <div class="bg-white rounded-lg shadow-sm overflow-x-auto">
+                    <div class="bg-white rounded-sm shadow-sm overflow-x-auto">
                         <table id="matrixTable" class="min-w-full text-sm">
                             <thead id="matrixTableHead" class="bg-gray-50"></thead>
                             <tbody id="matrixTableBody" class="divide-y divide-gray-200"></tbody>

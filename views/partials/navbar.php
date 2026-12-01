@@ -68,28 +68,11 @@ if ($isLoggedIn) {
         ['key' => 'bieu-do', 'label' => 'Biểu đồ', 'url' => 'bieu-do.php', 'icon' => 'chart-line', 'show' => Auth::hasLine() || $isAdmin],
     ];
 
-    // 11 màn quản trị (trước là tab ngang trong admin.php), chia 4 nhóm
+    // 3 mục quản trị, mỗi mục mở tab đầu của nhóm (thanh tab: views/partials/admin-tabs.php)
     $adminGroups = !$isAdmin ? [] : [
-        ['label' => 'Người dùng & LINE', 'items' => [
-            ['tab' => 'lines', 'label' => 'LINE', 'title' => 'Quản lý LINE', 'icon' => 'factory'],
-            ['tab' => 'user-lines', 'label' => 'User - LINE', 'title' => 'Quản lý User-LINE', 'icon' => 'users'],
-            ['tab' => 'permissions', 'label' => 'Quyền', 'title' => 'Quản lý Quyền', 'icon' => 'shield-check'],
-        ]],
-        ['label' => 'Mã hàng & Công đoạn', 'items' => [
-            ['tab' => 'ma-hang', 'label' => 'Mã hàng', 'title' => 'Quản lý Mã hàng', 'icon' => 'shirt'],
-            ['tab' => 'cong-doan', 'label' => 'Công đoạn', 'title' => 'Quản lý Công đoạn', 'icon' => 'list-ordered'],
-            ['tab' => 'routing', 'label' => 'Routing', 'title' => 'Quản lý Routing', 'icon' => 'route'],
-            ['tab' => 'po-subart', 'label' => 'SL Subart', 'title' => 'Quản lý SL Subart theo PO', 'icon' => 'boxes'],
-        ]],
-        ['label' => 'Mốc giờ', 'items' => [
-            ['tab' => 'presets', 'label' => 'Preset mốc giờ', 'title' => 'Quản lý Preset Mốc Giờ', 'icon' => 'clock'],
-            ['tab' => 'moc-gio', 'label' => 'Mốc giờ (cũ)', 'title' => 'Quản lý Mốc giờ (Cũ)', 'icon' => 'clock-alert'],
-        ]],
-        ['label' => 'Nhập liệu hàng loạt', 'items' => [
-            ['tab' => 'bulk-create', 'label' => 'Tạo báo cáo hàng loạt', 'title' => 'Tạo Báo Cáo', 'icon' => 'file-plus-2'],
-            ['tab' => 'import', 'label' => 'Import Excel', 'title' => 'Import Excel', 'icon' => 'file-spreadsheet'],
-            ['tab' => 'import-history', 'label' => 'Lịch sử import', 'title' => 'Lịch sử Import', 'icon' => 'file-clock'],
-        ]],
+        ['key' => 'danh-muc', 'label' => 'Danh mục', 'href' => 'admin.php#/ma-hang', 'icon' => 'boxes'],
+        ['key' => 'nguoi-dung', 'label' => 'Người dùng', 'href' => 'admin.php#/lines', 'icon' => 'users'],
+        ['key' => 'hang-loat', 'label' => 'Nhập hàng loạt', 'href' => 'admin.php#/import', 'icon' => 'file-spreadsheet'],
     ];
 }
 ?>
@@ -127,19 +110,13 @@ if ($isLoggedIn) {
         </a>
         <?php endforeach; ?>
 
-        <?php foreach ($adminGroups as $i => $group): ?>
-        <div class="bns-group">
-            <button type="button" class="bns-group-btn" aria-expanded="true" aria-controls="bnsGroup<?php echo $i; ?>" data-bns-group>
-                <span class="bns-label"><?php echo htmlspecialchars($group['label']); ?></span><?php echo $bnsIcon('chevron-down'); ?>
-            </button>
-            <div class="bns-group-body" id="bnsGroup<?php echo $i; ?>"><div>
-                <?php foreach ($group['items'] as $item): ?>
-                <a href="admin.php#/<?php echo $item['tab']; ?>" class="bns-nav-link" data-nav="admin:<?php echo $item['tab']; ?>" data-title="<?php echo htmlspecialchars($item['title']); ?>" title="<?php echo htmlspecialchars($item['title']); ?>">
-                    <?php echo $bnsIcon($item['icon']); ?><span class="bns-label"><?php echo htmlspecialchars($item['label']); ?></span>
-                </a>
-                <?php endforeach; ?>
-            </div></div>
-        </div>
+        <?php if ($adminGroups): ?>
+        <div class="bns-nav-divider" role="separator"></div>
+        <?php endif; ?>
+        <?php foreach ($adminGroups as $group): ?>
+        <a href="<?php echo $group['href']; ?>" class="bns-nav-link" data-nav="admin:<?php echo $group['key']; ?>" data-title="<?php echo htmlspecialchars($group['label']); ?>" title="<?php echo htmlspecialchars($group['label']); ?>">
+            <?php echo $bnsIcon($group['icon']); ?><span class="bns-label"><?php echo htmlspecialchars($group['label']); ?></span>
+        </a>
         <?php endforeach; ?>
     </nav>
 

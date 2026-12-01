@@ -4,7 +4,7 @@
      Giữ dạng bảng, mỗi mục một dòng. Lý do nằm ở DECISIONS.md, mẹo nằm ở KNOWLEDGE.md. -->
 
 Status: READY
-Last updated: 2026-11-27 by /go F-019
+Last updated: 2026-11-28 by /go F-021
 Synced at commit: 9765f3d
 
 ## Modules
@@ -98,15 +98,18 @@ DB `nang_suat` trừ khi ghi khác. Schema: `database/nang_suat_schema.sql` (+ `
 | toast (ES module, tự tạo `#toast-container`) | modules/toast.js | F-018 | utils.js, login.js, network-monitor.js |
 | admin action registry (`registerActions`, `runAction`) | modules/admin/actions.js | F-018 | admin.js, modules/admin/* |
 | page-data (`readPageData(id)` đọc `<script type="application/json">`) | modules/page-data.js | F-018 | login.js, bieu-do/{state,filters}.js |
-| nav (sidebar, `setActiveNav`, đồng hồ từ `data-server-time`) + nav-early (script thường chống nháy) | modules/nav.js, nav-early.js | F-018 | layouts/app.php, admin.js, app.js |
+| nav (sidebar phẳng: Nhập, Lịch sử, Biểu đồ + 3 mục quản trị `admin:danh-muc|nguoi-dung|hang-loat`; `setActiveNav(key)`, đồng hồ từ `data-server-time`) + nav-early (script thường chống nháy) | modules/nav.js, nav-early.js, views/partials/navbar.php | F-018; F-021 | layouts/app.php, admin.js, app.js |
+| admin tab groups (`$adminTabGroups` → 3 tablist, page data `adminTabGroups` tab→nhóm, `data-tab-also`; `getTabGroup`, `showTabGroup`, `playTabEnter`, `showSkeleton`, `clearSkeleton`) | views/partials/admin-tabs.php, modules/admin/tabs-nav.js | F-021 | views/admin.php, admin.js |
+| UI kit `bns-*` (button, form-field, input, select, search, check, switch, status, toolbar, tabs, table, skeleton, dialog → sheet đáy <640px, bottom-bar; `@view-transition`) | public/assets/css/ui.css | F-021 | views/admin/*, modules/admin/* (F-020 sẽ dùng) |
+| import-history-render (`renderHistoryRows`, `renderPaginationHtml`, `renderDetailPanel`, format*) | modules/admin/import-history-render.js | F-021 | admin/import.js, admin/import-history.js |
 | tabs (bind `[data-tabs]`) | modules/tabs.js | F-018 | components/tabs.php |
 | admin state | modules/admin/state.js | (legacy) | modules/admin/* |
-| admin po-subart (tab SL Subart, deps ma-hang) | modules/admin/po-subart.js | F-015 | admin.js, navbar mục "SL Subart" |
+| admin po-subart (tab SL Subart, deps ma-hang) | modules/admin/po-subart.js | F-015 | admin.js, tab "SL Subart" của nhóm Danh mục (admin-tabs.php) |
 | PHP UI components | components/*.php (modal-base, confirm-modal, tabs, status-badge, line-preset-table…) | (legacy) | views/ |
 
 ## Architecture rules
 
-- Giao diện không gọi host ngoài: một bundle `public/assets/tailwind/dist/app.css` (commit), thứ tự import trong `src/app.css` là hợp đồng (CSS tay → preflight → compat → utility, không layer). Xem D-005. Màu thương hiệu chỉ khai ở `@theme` (biến cũ là bí danh ở `:root`, D-013); một `.hidden !important` ở `src/app.css` (D-014).
+- Giao diện không gọi host ngoài: một bundle `public/assets/tailwind/dist/app.css` (commit), thứ tự import trong `src/app.css` là hợp đồng (CSS tay, cuối là `ui.css` → preflight → compat → utility, không layer; 14 dòng `@import`). Xem D-005. Giao diện quản trị dùng bộ `bns-*` của `ui.css` (D-018); bo góc 2px (chỉ thêm `12px 12px 0 0`, `50%`, `999px`), `ui_structure_test` khoá. Thứ tự lớp: `.bns-dialog` 100 < confirm 1100 < loading 1200 < toast 1300. Chuyển động nằm trong `prefers-reduced-motion: no-preference`; chuyển trang bằng `@view-transition` (D-019). Màu thương hiệu chỉ khai ở `@theme` (biến cũ là bí danh ở `:root`, D-013); một `.hidden !important` ở `src/app.css` (D-014).
 - Controller không `new` service: khai ở constructor, `Container` dựng (`structure_test` khoá).
 - HTML không có `on*=`; dùng `data-action` / `data-fn` + listener uỷ quyền; hàm admin đăng ký qua `registerActions` (D-010). Dữ liệu vào `innerHTML` qua `escapeHtml`.
 - CSP `script-src 'self'`: không `<script>` inline thực thi, không `window.*`; dữ liệu PHP → JS qua `application/json` + `readPageData` (D-012). `fe_structure_test` khoá. `style-src 'self'`: không `style=` / `<style>` trong HTML (kể cả HTML sinh từ JS), ẩn/hiện bằng class `hidden`; JS gán `el.style.x` (CSSOM) vẫn chạy (D-015).

@@ -8,6 +8,7 @@ $page = [
     'modules' => ['assets/js/admin.js'],
 ];
 ?>
+<?php include __DIR__ . '/partials/admin-tabs.php'; ?>
 <div class="app-container">
     <div class="admin-content">
         <?php include __DIR__ . '/admin/tab-lines.php'; ?>

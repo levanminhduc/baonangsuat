@@ -23,32 +23,42 @@ export function renderFormOptions() {
     renderLinesCheckboxes();
 }
 
+function updatePickedCount() {
+    const boxes = document.querySelectorAll('.bulk-line-checkbox');
+    const picked = document.querySelectorAll('.bulk-line-checkbox:checked').length;
+    const countEl = document.getElementById('bulkPickedCount');
+    if (countEl) countEl.textContent = `Đã chọn ${picked} trên ${boxes.length}`;
+
+    const submitText = document.getElementById('bulkSubmitText');
+    if (submitText) submitText.textContent = picked > 0 ? `Tạo ${picked} báo cáo` : 'Tạo báo cáo';
+
+    const selectAll = document.getElementById('bulkSelectAllLines');
+    if (selectAll) {
+        selectAll.checked = boxes.length > 0 && picked === boxes.length;
+        selectAll.indeterminate = picked > 0 && picked < boxes.length;
+    }
+}
+
 function renderLinesCheckboxes() {
     const state = getState();
     const container = document.getElementById('bulkLinesContainer');
     if (!container) return;
 
-    if (state.lines.length === 0) {
-        container.innerHTML = '<p class="col-span-4 text-gray-500 text-sm italic">Chưa có LINE nào hoạt động</p>';
+    const activeLines = state.lines.filter(l => l.is_active == 1);
+    if (activeLines.length === 0) {
+        container.innerHTML = '<p class="col-span-full m-0 py-3 text-[13px] text-(--bns-muted)">Chưa có LINE nào hoạt động</p>';
+        updatePickedCount();
         return;
     }
 
-    container.innerHTML = state.lines.filter(l => l.is_active == 1).map(line => `
-        <div class="flex items-center gap-2 p-2 hover:bg-gray-100 rounded">
-            <input type="checkbox" id="line_bulk_${line.id}" name="lines[]" value="${line.id}" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary bulk-line-checkbox">
-            <label for="line_bulk_${line.id}" class="text-sm text-gray-700 cursor-pointer select-none flex-1">${escapeHtml(line.ten_line)}</label>
-        </div>
+    container.innerHTML = activeLines.map(line => `
+        <label for="line_bulk_${line.id}" class="flex h-11 cursor-pointer items-center gap-2.5">
+            <input type="checkbox" id="line_bulk_${line.id}" name="lines[]" value="${line.id}" class="bns-check bulk-line-checkbox">
+            <span class="text-[13.5px] font-semibold">${escapeHtml(line.ma_line)}</span>
+            <span class="min-w-0 truncate text-[13px] text-(--bns-muted)">${escapeHtml(line.ten_line)}</span>
+        </label>
     `).join('');
-
-    // Bind Select All event
-    const selectAll = document.getElementById('bulkSelectAllLines');
-    if (selectAll) {
-        // Remove old listener if any (simple way is to clone node or just re-add, assuming init is called once per page load usually, or guard)
-        // Since module init runs once, this is fine.
-        selectAll.addEventListener('change', (e) => {
-            document.querySelectorAll('.bulk-line-checkbox').forEach(cb => cb.checked = e.target.checked);
-        });
-    }
+    updatePickedCount();
 }
 
 export async function handleBulkCreate(e) {
@@ -134,6 +144,13 @@ export function bindEvents() {
     if (form) {
         form.addEventListener('submit', handleBulkCreate);
     }
+
+    document.getElementById('bulkSelectAllLines')?.addEventListener('change', (e) => {
+        document.querySelectorAll('.bulk-line-checkbox').forEach(cb => cb.checked = e.target.checked);
+        updatePickedCount();
+    });
+
+    document.getElementById('bulkLinesContainer')?.addEventListener('change', updatePickedCount);
 }
 
 export function init() {

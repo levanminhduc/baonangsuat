@@ -94,6 +94,7 @@ test('css_structure_ac5_app_css_import_sequence_and_utilities_source_none', func
         '@import "../../css/luy-ke-status.css";',
         '@import "../../css/entry.css";',
         '@import "../../css/admin.css";',
+        '@import "../../css/ui.css";',
         '@import "../../css/guide.css";',
         '@import "../../css/chart.css";',
         '@import "tailwindcss/preflight.css";',

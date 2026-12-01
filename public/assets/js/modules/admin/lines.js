@@ -15,23 +15,41 @@ export async function loadLines() {
     }
 }
 
+const ICON_EDIT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"></path></svg>';
+const ICON_DELETE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"></path><path d="M8 6V4h8v2"></path><path d="M19 6l-1 14H6L5 6"></path></svg>';
+
+function getLineSearchTerm() {
+    const input = document.getElementById('linesSearch');
+    return input ? input.value.toLowerCase().trim() : '';
+}
+
 export function renderLinesTable() {
     const state = getState();
     const tbody = document.querySelector('#linesTable tbody');
-    if (state.lines.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="text-center">Chưa có LINE nào</td></tr>';
+    const summary = document.getElementById('linesSummary');
+    const foot = document.getElementById('linesFoot');
+    const activeCount = state.lines.filter(l => l.is_active == 1).length;
+    summary.textContent = `${state.lines.length} LINE, ${activeCount} đang dùng. Danh sách tự đồng bộ từ hệ thống nhân sự.`;
+
+    const term = getLineSearchTerm();
+    const rows = term
+        ? state.lines.filter(l => `${l.ma_line} ${l.ten_line}`.toLowerCase().includes(term))
+        : state.lines;
+    foot.textContent = `${rows.length} dòng`;
+
+    if (rows.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="is-empty">${state.lines.length === 0 ? 'Chưa có LINE nào' : 'Không có LINE phù hợp'}</td></tr>`;
         return;
     }
-    
-    tbody.innerHTML = state.lines.map(line => `
-        <tr>
-            <td>${line.id}</td>
-            <td>${escapeHtml(line.ma_line)}</td>
-            <td>${escapeHtml(line.ten_line)}</td>
-            <td><span class="status-badge ${line.is_active == 1 ? 'status-approved' : 'status-locked'}">${line.is_active == 1 ? 'Hoạt động' : 'Tắt'}</span></td>
-            <td>
-                <button class="btn btn-sm btn-primary" data-fn="editLine" data-args="[${line.id}]">Sửa</button>
-                <button class="btn btn-sm btn-danger" data-fn="deleteLine" data-args="[${line.id}]">Xóa</button>
+
+    tbody.innerHTML = rows.map(line => `
+        <tr data-fn="editLine" data-args="[${Number(line.id)}]">
+            <td class="is-title">${escapeHtml(line.ma_line)}</td>
+            <td class="is-sub">${escapeHtml(line.ten_line)}</td>
+            <td class="is-side"><span class="bns-status ${line.is_active == 1 ? 'is-on' : 'is-off'}">${line.is_active == 1 ? 'Đang dùng' : 'Đã tắt'}</span></td>
+            <td class="is-actions">
+                <button type="button" class="bns-button is-icon" data-fn="editLine" data-args="[${Number(line.id)}]" aria-label="Sửa LINE ${escapeHtml(line.ma_line)}" title="Sửa LINE ${escapeHtml(line.ma_line)}">${ICON_EDIT}</button>
+                <button type="button" class="bns-button is-icon is-danger max-sm:hidden" data-fn="deleteLine" data-args="[${Number(line.id)}]" aria-label="Xóa LINE ${escapeHtml(line.ma_line)}" title="Xóa LINE ${escapeHtml(line.ma_line)}">${ICON_DELETE}</button>
             </td>
         </tr>
     `).join('');
@@ -43,13 +61,16 @@ export function showLineModal(lineId = null) {
     const title = document.getElementById('lineModalTitle');
     const form = document.getElementById('lineForm');
     const isActiveGroup = document.getElementById('isActiveGroup');
-    
+    const deleteBtn = document.getElementById('lineDeleteBtn');
+
     form.reset();
     document.getElementById('lineId').value = '';
-    
+
     if (lineId) {
         title.textContent = 'Sửa LINE';
         isActiveGroup.classList.remove('hidden');
+        deleteBtn.classList.remove('hidden');
+        deleteBtn.dataset.args = JSON.stringify([Number(lineId)]);
         const line = state.lines.find(l => l.id == lineId);
         if (line) {
             document.getElementById('lineId').value = line.id;
@@ -60,6 +81,8 @@ export function showLineModal(lineId = null) {
     } else {
         title.textContent = 'Thêm LINE mới';
         isActiveGroup.classList.add('hidden');
+        deleteBtn.classList.add('hidden');
+        delete deleteBtn.dataset.args;
     }
     
     modal.classList.remove('hidden');
@@ -103,6 +126,7 @@ export function deleteLine(lineId) {
             const response = await api('DELETE', `/admin/lines/${lineId}`);
             if (response.success) {
                 showToast(response.message, 'success');
+                closeModal('lineModal');
                 loadLines();
             } else {
                 showToast(response.message, 'error');
@@ -115,7 +139,10 @@ export function deleteLine(lineId) {
 }
 
 export function bindEvents() {
-    document.getElementById('addLineBtn').addEventListener('click', () => showLineModal());
+    document.querySelectorAll('#addLineBtn, #addLineBarBtn').forEach(btn => {
+        btn.addEventListener('click', () => showLineModal());
+    });
+    document.getElementById('linesSearch').addEventListener('input', renderLinesTable);
     document.getElementById('lineForm').addEventListener('submit', handleLineSubmit);
 }
 

@@ -11,7 +11,7 @@ $page = [
 ?>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="bg-white rounded-lg shadow-sm min-h-[600px]">
+        <div class="bg-white rounded-sm shadow-sm min-h-[600px]">
             <?php
             // Tab 1: Chung
             ob_start();
@@ -195,7 +195,7 @@ $page = [
                 <h3>Tạo Báo Cáo Hàng Loạt</h3>
                 <p>Admin có thể tạo sẵn báo cáo cho nhiều LINE cùng lúc vào đầu ngày:</p>
                 <ol>
-                    <li>Vào tab <strong>Tạo Báo Cáo</strong>.</li>
+                    <li>Vào <strong>Nhập hàng loạt</strong>, chọn tab <strong>Tạo báo cáo hàng loạt</strong>.</li>
                     <li>Chọn Ngày, Ca, Mã hàng, CTNS.</li>
                     <li>Chọn danh sách LINE áp dụng.</li>
                     <li>Nhấn <strong>Tạo báo cáo hàng loạt</strong>.</li>
@@ -300,7 +300,7 @@ $page = [
                 <h2>Xử Lý Sự Cố Thường Gặp</h2>
                 
                 <div class="space-y-4">
-                    <div class="border border-red-100 rounded-lg overflow-hidden">
+                    <div class="border border-red-100 rounded-sm overflow-hidden">
                         <div class="bg-red-50 px-4 py-2 font-semibold text-red-800">Không thể đăng nhập</div>
                         <div class="p-4 bg-white">
                             <ul class="list-disc pl-5 space-y-1">
@@ -311,7 +311,7 @@ $page = [
                         </div>
                     </div>
 
-                    <div class="border border-yellow-100 rounded-lg overflow-hidden">
+                    <div class="border border-yellow-100 rounded-sm overflow-hidden">
                         <div class="bg-yellow-50 px-4 py-2 font-semibold text-yellow-800">Không tạo được báo cáo</div>
                         <div class="p-4 bg-white">
                             <ul class="list-disc pl-5 space-y-1">
@@ -322,7 +322,7 @@ $page = [
                         </div>
                     </div>
 
-                    <div class="border border-blue-100 rounded-lg overflow-hidden">
+                    <div class="border border-blue-100 rounded-sm overflow-hidden">
                         <div class="bg-blue-50 px-4 py-2 font-semibold text-blue-800">Không nhập được số liệu</div>
                         <div class="p-4 bg-white">
                             <ul class="list-disc pl-5 space-y-1">
@@ -349,7 +349,7 @@ $page = [
                     </div>
                 </div>
 
-                <div class="mt-8 p-6 bg-gray-100 rounded-lg text-center">
+                <div class="mt-8 p-6 bg-gray-100 rounded-sm text-center">
                     <h3 class="mt-0">Cần hỗ trợ thêm?</h3>
                     <p>Vui lòng liên hệ bộ phận kỹ thuật:</p>
                     <div class="font-bold text-lg text-primary">📧 support@hoatho.com</div>

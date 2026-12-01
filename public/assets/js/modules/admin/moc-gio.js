@@ -106,24 +106,26 @@ export function renderMocGioTable() {
     const state = getState();
     const tbody = document.querySelector('#mocGioTable tbody');
     if (state.mocGio.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="text-center">Chưa có mốc giờ nào</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="is-empty">Chưa có mốc giờ nào</td></tr>';
         return;
     }
-    
+
     tbody.innerHTML = state.mocGio.map(mg => {
         const isDefault = mg.line_id === null;
         const canDelete = !isDefault;
+        const id = Number(mg.id);
+        const active = mg.is_active == 1;
         return `
         <tr>
-            <td>${mg.thu_tu}</td>
-            <td>${escapeHtml(mg.gio)}</td>
-            <td>${mg.so_phut_hieu_dung_luy_ke}</td>
-            <td>${escapeHtml(mg.ma_ca)}</td>
-            <td>${isDefault ? '<span class="text-gray-500 italic">Mặc định</span>' : escapeHtml(mg.ma_line)}</td>
-            <td><span class="status-badge ${mg.is_active == 1 ? 'status-approved' : 'status-locked'}">${mg.is_active == 1 ? 'Hoạt động' : 'Tắt'}</span></td>
-            <td>
-                <button class="btn btn-sm btn-primary" data-fn="editMocGio" data-args="[${mg.id}]">Sửa</button>
-                ${canDelete ? `<button class="btn btn-sm btn-danger" data-fn="deleteMocGio" data-args="[${mg.id}]">Xóa</button>` : ''}
+            <td class="is-title" data-label="STT">${Number(mg.thu_tu)}</td>
+            <td class="is-sub">${escapeHtml(mg.gio)}</td>
+            <td class="is-muted" data-label="Phút lũy kế">${Number(mg.so_phut_hieu_dung_luy_ke)}</td>
+            <td class="is-hide-sm">${escapeHtml(mg.ma_ca)}</td>
+            <td class="is-muted" data-label="LINE">${isDefault ? 'Mặc định' : escapeHtml(mg.ma_line)}</td>
+            <td class="is-side"><span class="bns-status ${active ? 'is-on' : 'is-off'}">${active ? 'Hoạt động' : 'Tắt'}</span></td>
+            <td class="is-actions">
+                <button type="button" class="bns-button is-ghost" data-fn="editMocGio" data-args="[${id}]">Sửa</button>
+                ${canDelete ? `<button type="button" class="bns-button is-ghost is-danger" data-fn="deleteMocGio" data-args="[${id}]">Xóa</button>` : ''}
             </td>
         </tr>
     `}).join('');

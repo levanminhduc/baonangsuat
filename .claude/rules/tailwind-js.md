@@ -9,7 +9,28 @@
 - Thứ tự `@import` trong `src/app.css` là hợp đồng, tất cả KHÔNG nằm trong layer: CSS tay
   (`public/assets/css/*.css`) → preflight → `v3-compat.css` → utility → `v3-space.css`. CSS tay có
   specificity cao phải thắng utility như thời CDN; đừng thêm `layer()`. `tests/php/css_structure_test.php`
-  khoá đúng 13 dòng `@import` (utilities nạp bằng `source(none)`).
+  khoá đúng 14 dòng `@import` (utilities nạp bằng `source(none)`).
+- `public/assets/css/ui.css` (import ngay sau `admin.css`, không layer) là bộ thành phần `bns-*`: `bns-button`
+  (`is-primary|is-ghost|is-danger|is-icon|is-block`), `bns-form-field/-label/-hint/-error`, `bns-input`,
+  `bns-select`, `bns-search`, `bns-check`, `bns-switch`, `bns-status` (`is-on|is-off|is-warn|is-error`),
+  `bns-toolbar`, `bns-tabs-wrap/bns-tabs/bns-tab`, `bns-table-wrap/table.bns-table/bns-table-foot`,
+  `bns-skeleton`, `bns-dialog` > `bns-dialog-panel` (`is-wide|is-full`) > `-head/-body/-foot`, `bns-bottom-bar`.
+  UI quản trị mới dùng bộ này, không dùng `.admin-panel`, `.panel-header`, `.admin-table`, `.btn-sm` (đã gỡ khỏi
+  `style.css`); `admin.css` rỗng nhưng giữ lại vì thứ tự import là hợp đồng. Rule một class `bns-*` thắng preflight,
+  utility (đứng sau, cùng specificity) thắng chúng. Dưới 640px bảng thành danh sách hàng, hộp thoại thành sheet đáy
+  (một markup, chỉ khác media query). Hộp thoại: `class="bns-dialog modal hidden"` + `data-action="close-modal"
+  data-target="<id>"` trên lớp nền.
+- Bo góc 2px ở mọi nơi trong `layout.css`, `admin.css`, `ui.css`; giá trị khác duy nhất được phép: `12px 12px 0 0`
+  (sheet đáy), `50%`, `999px`, `0`, `inherit`. View dùng `rounded-sm`, không `rounded-md|lg|xl`
+  (`tests/php/ui_structure_test.php` khoá).
+- Chuyển động chỉ nằm trong `@media (prefers-reduced-motion: no-preference)`. Chuyển trang dùng View Transitions
+  liên tài liệu: đúng một `@view-transition { navigation: auto; }` (trong `ui.css`, test khoá cả bản `dist`),
+  `view-transition-name` trên `.bns-sidebar` và `.bns-appbar`. Chỉ là tăng cường dần: Chrome/Edge 126+ và
+  Safari 18.2+ có hiệu ứng, Firefox chuyển trang như cũ; trình duyệt tối thiểu của bundle không đổi.
+- Sidebar phẳng, không nhóm đóng mở: 3 mục chính, vạch ngăn, rồi Danh mục / Người dùng / Nhập hàng loạt cho
+  admin (`data-nav="admin:<nhóm>"`). Tab trong `admin.php` khai ở `views/partials/admin-tabs.php`
+  (`$adminTabGroups`), JS điều khiển bằng `modules/admin/tabs-nav.js`; đổi tab không dùng lớp phủ loading mà hiện
+  khung chờ `bns-skeleton`.
 - `v3-palette.css`, `v3-compat.css`, `v3-space.css` giữ giao diện v3 (bảng màu hex, line-height rem,
   nền input, `space-x/y`). Trang no-line đổi tông bằng class `theme-no-line` trên `<body>`.
 - Màu thương hiệu chỉ khai ở `@theme` của `src/app.css` (`--color-primary|primary-dark|success|warning|danger`);

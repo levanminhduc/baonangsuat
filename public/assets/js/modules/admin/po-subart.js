@@ -21,7 +21,7 @@ export function updatePoSubartMaHangSelect() {
 function resetTable(message = '') {
     current = null;
     el('poSubartContent').innerHTML = message
-        ? `<p class="p-4 text-sm text-gray-500">${escapeHtml(message)}</p>`
+        ? `<p class="bns-form-hint p-4">${escapeHtml(message)}</p>`
         : '';
 }
 
@@ -85,7 +85,7 @@ function renderPoSubart() {
     const d = current.data;
 
     if (!d.available) {
-        container.innerHTML = '<p class="p-4 text-sm text-gray-500">Không kết nối được dữ liệu PO</p>';
+        container.innerHTML = '<p class="bns-form-hint p-4">Không kết nối được dữ liệu PO</p>';
         return;
     }
 
@@ -93,36 +93,38 @@ function renderPoSubart() {
     const rows = (d.items || []).map((it, i) => {
         const code = escapeHtml(it.sub_art_code);
         const badge = it.ngoai_danh_sach
-            ? ' <span class="status-badge status-locked">không còn trong datchi</span>'
+            ? ' <span class="bns-status is-warn">không còn trong datchi</span>'
             : '';
-        const input = `<input type="number" min="0" step="1" data-index="${i}" class="po-subart-qty w-32 px-2 py-1 border border-gray-300 rounded focus:ring-2 focus:ring-primary outline-none" value="${it.so_luong === null ? '' : it.so_luong}"${editable && !it.ngoai_danh_sach ? '' : ' readonly'}>`;
+        const input = `<input type="number" min="0" step="1" data-index="${i}" class="bns-input po-subart-qty w-32" value="${it.so_luong === null ? '' : it.so_luong}"${editable && !it.ngoai_danh_sach ? '' : ' readonly'}>`;
         let actions = '';
         if (editable) {
-            const saveBtn = it.ngoai_danh_sach ? '' : `<button class="btn btn-sm btn-primary" data-action="save" data-index="${i}">Lưu</button> `;
-            const delBtn = it.so_luong === null && !it.ngoai_danh_sach ? '' : `<button class="btn btn-sm btn-danger" data-action="delete" data-index="${i}">Xóa</button>`;
+            const saveBtn = it.ngoai_danh_sach ? '' : `<button type="button" class="bns-button is-primary" data-action="save" data-index="${i}">Lưu</button> `;
+            const delBtn = it.so_luong === null && !it.ngoai_danh_sach ? '' : `<button type="button" class="bns-button is-danger" data-action="delete" data-index="${i}">Xóa</button>`;
             actions = saveBtn + delBtn;
         }
         return `<tr>
-            <td>${code}${badge}</td>
-            <td>${input}</td>
-            <td>${escapeHtml(it.updated_by || '')}</td>
-            <td>${escapeHtml(it.updated_at || '')}</td>
-            <td>${actions}</td>
+            <td class="is-title">${code}${badge}</td>
+            <td data-label="Số lượng">${input}</td>
+            <td class="is-muted" data-label="Người sửa">${escapeHtml(it.updated_by || '')}</td>
+            <td class="is-muted" data-label="Ngày sửa">${escapeHtml(it.updated_at || '')}</td>
+            <td class="is-actions">${actions}</td>
         </tr>`;
-    }).join('') || '<tr><td colspan="5" class="text-center">PO này chưa có subart</td></tr>';
+    }).join('') || '<tr><td colspan="5" class="is-empty">PO này chưa có subart</td></tr>';
 
     const hasPo = d.so_luong_po !== null && d.so_luong_po !== undefined;
     const conLai = hasPo ? d.so_luong_po - d.tong_da_phan_bo : null;
-    const conLaiClass = conLai !== null && conLai < 0 ? 'text-danger font-semibold' : 'text-gray-800';
+    const conLaiClass = conLai !== null && conLai < 0 ? 'text-danger font-semibold' : 'text-(--bns-fg)';
 
     container.innerHTML = `
-        ${editable ? '' : '<p class="px-4 pt-3 text-sm text-gray-500">SL subart lấy từ datchi</p>'}
-        <table class="admin-table">
-            <thead>
-                <tr><th>Subart</th><th>Số lượng</th><th>Người sửa</th><th>Ngày sửa</th><th>Thao tác</th></tr>
-            </thead>
-            <tbody>${rows}</tbody>
-        </table>
+        ${editable ? '' : '<p class="bns-form-hint mb-3">SL subart lấy từ datchi</p>'}
+        <div class="bns-table-wrap">
+            <table class="bns-table">
+                <thead>
+                    <tr><th>Subart</th><th>Số lượng</th><th>Người sửa</th><th>Ngày sửa</th><th><span class="sr-only">Thao tác</span></th></tr>
+                </thead>
+                <tbody>${rows}</tbody>
+            </table>
+        </div>
         <div class="flex flex-wrap gap-6 p-4 text-sm">
             <div>SL PO: <strong>${hasPo ? fmt(d.so_luong_po) : '—'}</strong></div>
             <div>Đã phân bổ: <strong>${fmt(d.tong_da_phan_bo)}</strong></div>

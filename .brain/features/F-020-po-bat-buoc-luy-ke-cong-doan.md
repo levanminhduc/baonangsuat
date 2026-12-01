@@ -87,7 +87,7 @@ Tên cụ thể kèm vị trí trong code hiện tại (Explore 2026-11-27).
 - Mở lại ở màn cấu hình (ban lean) hoặc ngay trong modal tạo khi chọn trúng bộ đã chốt ("Đã chốt · Mở lại"); sau đó tạo báo cáo được, mục trở lại hàng chờ nếu dòng hàng chờ còn.
 - Chốt PO không đổi `trang_thai` của báo cáo nào; các nút submit/approve/complete (BaoCaoWorkflowService.php:16-96) không đổi.
 
-**AC6 — Quyền `cau_hinh_po` và trang cấu hình** (quyền hiện có: Auth.php:386,415,436,457; danh sách trên UI modules/admin/permissions.js:66-69; tab admin views/admin/tab-po-subart.php; navbar views/partials/navbar.php:82)
+**AC6 — Quyền `cau_hinh_po` và trang cấu hình** (quyền hiện có: Auth.php:386,415,436,457; danh sách trên UI modules/admin/permissions.js:93-96; tab admin views/admin/tab-po-subart.php; mục tab "SL Subart" ở views/partials/admin-tabs.php:8 — sau F-021 navbar không còn mục này)
 - Given user không phải admin, có `cau_hinh_po` Then thấy mục navbar "Cấu hình PO", mở được `cau-hinh-po.php`, gọi được `/api/po-config/*`; vẫn không mở được `admin.php` (AdminPageController.php:15).
 - Given user không có quyền Then trang chuyển về trang mặc định, API trả 403 "Không có quyền cấu hình PO".
 - Admin luôn có quyền. Tab quyền của admin có thêm công tắc "Cấu hình PO".
@@ -163,7 +163,7 @@ Tên cụ thể kèm vị trí trong code hiện tại (Explore 2026-11-27).
   - `+ views/cau-hinh-po.php`, `+ public/assets/js/cau-hinh-po.js`, `+ modules/po-config/{cau-hinh,subart,cong-doan,hang-cho}.js`
   - `+ modules/combobox.js` (ô gõ-tìm dùng chung), `+ modules/nhap/{phieu-bar,cong-doan-bo}.js`
   - `~ views/nhap-nang-suat.php` (modal, thanh phiếu) · `~ modules/nhap/{create-modal,editor,report-list,autosave,po-editor}.js` · `~ app.js` (mixin + sự kiện) · `~ modules/grid.js` · `~ modules/report-view.js` (`updatePoTienDo`)
-  - `- views/admin/tab-po-subart.php`, `- modules/admin/po-subart.js`; `~ admin.js` (bỏ module :102-109, :177), `~ views/admin.php`, `~ views/partials/navbar.php` (:82 → link trang mới theo `canConfigPo`)
+  - `- views/admin/tab-po-subart.php`, `- modules/admin/po-subart.js`; `~ admin.js` (bỏ module po-subart, dòng 102, 103, 179), `~ views/admin.php`, `~ views/partials/admin-tabs.php` (:8 gỡ tab), `~ views/partials/navbar.php` (thêm mục "Cấu hình PO" → trang mới theo `canConfigPo`)
   - `~ modules/admin/permissions.js` (thêm quyền thứ 5) · `~ views/admin/tab-bulk-create.php`, `~ modules/admin/bulk-create.js`
   - `~ public/assets/css/entry.css`, `+ public/assets/css/po-config.css` (thêm `@import` đúng vị trí CSS tay trong src/app.css), `~ dist/app.css`
 - Tests/tools: `~ tests/smoke/urls.txt` (bỏ :98, thêm URL mới) + baseline; `~ tests/php/support/db.php` seed.
@@ -261,7 +261,7 @@ Done when: test AC9 pass.
 Files: `app/Controllers/CauHinhPoPageController.php`, `views/cau-hinh-po.php`, `public/assets/js/cau-hinh-po.js`, `public/assets/js/modules/po-config/*.js`, `public/assets/css/po-config.css`; gỡ `views/admin/tab-po-subart.php`, `modules/admin/po-subart.js`; sửa `admin.js`, `views/admin.php`, `views/partials/navbar.php`, `config/routes.php`, `public/assets/tailwind/src/app.css`.
 Phụ thuộc: F-019 DONE và F-021 DONE (áp cho S13–S16); dùng thành phần `bns-*` của `ui.css`, thêm mục "Cấu hình PO" vào sidebar mới và gỡ tab "SL Subart" khỏi nhóm Danh mục theo F-021.
 Do: theo mockup S1. Hai lượt agent nếu vượt 5 file logic: (a) trang + cấu hình + subart, (b) công đoạn + hàng chờ + gỡ tab.
-Done when: AC6, AC7 thử tay trên trình duyệt với phiên giả; `rg -n "po-subart" public/assets/js/admin.js views/admin.php views/partials/navbar.php` không còn (AC6).
+Done when: AC6, AC7 thử tay trên trình duyệt với phiên giả; `rg -n "po-subart" public/assets/js/admin.js views/admin.php views/partials/navbar.php views/partials/admin-tabs.php` không còn (AC6).
 
 ### S14 [sonnet] FE modal tạo: PO → mã hàng → subart → công đoạn
 Files: `views/nhap-nang-suat.php` (:141-188), `public/assets/js/modules/nhap/create-modal.js`, `public/assets/js/modules/combobox.js` (mới), `public/assets/js/modules/nhap/po-editor.js`.

@@ -3,43 +3,40 @@ import { escapeHtml, showToast, closeModal, showConfirmModal, showLoading, hideL
 import { getState, setAssignedLines } from './state.js';
 import { registerActions } from './actions.js';
 
+let onLinesChanged = () => {};
+
+function assignedLineRowHtml(line, presetId) {
+    return `
+        <tr>
+            <td class="is-title">${escapeHtml(line.ma_line)}</td>
+            <td class="is-sub">${escapeHtml(line.ten_line)}</td>
+            <td class="is-actions">
+                <button type="button" class="bns-button is-ghost is-danger" data-fn="unassignLine" data-args="[${Number(presetId)}, ${Number(line.line_id)}]">Bỏ gán</button>
+            </td>
+        </tr>`;
+}
+
 export function renderAssignedLinesSection() {
     const state = getState();
     const linesContainer = document.getElementById('presetAssignedLines');
     if (!linesContainer) return;
 
     if (state.assignedLines.length === 0) {
-        linesContainer.innerHTML = '<div class="p-8 text-center text-gray-500 bg-gray-50 rounded-lg border border-dashed border-gray-300"><p>Chưa có LINE nào được gán</p><p class="text-xs mt-1">Sử dụng nút "Gán thêm LINE" để thêm</p></div>';
+        linesContainer.innerHTML = '<div class="bns-table-wrap"><p class="m-0 px-4 py-8 text-center text-[13px] text-[var(--bns-muted)]">Chưa có LINE nào được gán. Dùng nút "Gán thêm LINE" để thêm.</p></div>';
     } else {
         linesContainer.innerHTML = `
-            <div class="overflow-hidden shadow ring-1 ring-black ring-opacity-5 rounded-lg">
-                <table class="min-w-full divide-y divide-gray-300">
-                    <thead class="bg-gray-50">
+            <div class="bns-table-wrap">
+                <table class="bns-table">
+                    <thead>
                         <tr>
-                            <th scope="col" class="py-3.5 pl-4 pr-3 text-left text-sm font-semibold text-gray-900 sm:pl-6">Mã LINE</th>
-                            <th scope="col" class="px-3 py-3.5 text-left text-sm font-semibold text-gray-900">Tên LINE</th>
-                            <th scope="col" class="relative py-3.5 pl-3 pr-4 text-right text-sm font-semibold text-gray-900 sm:pr-6">
-                                Thao Tác
-                            </th>
+                            <th scope="col">Mã LINE</th>
+                            <th scope="col">Tên LINE</th>
+                            <th scope="col"><span class="sr-only">Thao tác</span></th>
                         </tr>
                     </thead>
-                    <tbody class="divide-y divide-gray-200 bg-white">
-                        ${state.assignedLines.map((line, index) => `
-                            <tr class="${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'} hover:bg-gray-100 transition-colors">
-                                <td class="whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium text-gray-900 sm:pl-6">${escapeHtml(line.ma_line)}</td>
-                                <td class="whitespace-nowrap px-3 py-4 text-sm text-gray-500">${escapeHtml(line.ten_line)}</td>
-                                <td class="relative whitespace-nowrap py-4 pl-3 pr-4 text-right text-sm font-medium sm:pr-6">
-                                    <button class="text-red-600 hover:text-red-900 px-3 py-1 rounded-md hover:bg-red-50 transition-colors border border-transparent hover:border-red-200" data-fn="unassignLine" data-args="[${state.currentPresetDetail.id}, ${line.line_id}]">
-                                        Bỏ gán
-                                    </button>
-                                </td>
-                            </tr>
-                        `).join('')}
-                    </tbody>
+                    <tbody>${state.assignedLines.map(line => assignedLineRowHtml(line, state.currentPresetDetail.id)).join('')}</tbody>
                 </table>
-            </div>
-            <div class="mt-2 text-right text-xs text-gray-500">
-                Tổng số: <span class="font-semibold text-gray-700">${state.assignedLines.length}</span> LINE
+                <div class="bns-table-foot">${state.assignedLines.length} LINE</div>
             </div>
         `;
     }
@@ -65,15 +62,15 @@ export async function showAssignLinesModal(presetId) {
             
             const container = document.getElementById('unassignedLinesContainer');
             if (unassignedLines.length === 0) {
-                container.innerHTML = '<p class="text-gray-500 col-span-full text-center py-4">Không có LINE nào chưa được gán hoặc tất cả đã được gán</p>';
+                container.innerHTML = '<p class="col-span-full py-4 text-center text-[13px] text-[var(--bns-muted)]">Không có LINE nào chưa được gán hoặc tất cả đã được gán</p>';
             } else {
                 container.innerHTML = unassignedLines.map(line => `
-                    <label class="checkbox-item flex items-center gap-3 p-3 border border-gray-200 rounded-lg cursor-pointer hover:bg-blue-50 hover:border-blue-200 transition-all bg-white shadow-sm group">
-                        <input type="checkbox" name="line_ids" value="${line.id}" class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary group-hover:scale-110 transition-transform">
-                        <div class="flex flex-col overflow-hidden">
-                            <span class="text-gray-800 font-bold truncate group-hover:text-primary transition-colors">${escapeHtml(line.ma_line)}</span>
-                            <span class="text-gray-500 text-xs truncate">${escapeHtml(line.ten_line)}</span>
-                        </div>
+                    <label class="checkbox-item flex cursor-pointer items-center gap-3 rounded-xs border border-[var(--bns-border)] p-3 hover:bg-[var(--bns-hover)]">
+                        <input type="checkbox" name="line_ids" value="${Number(line.id)}" class="bns-check">
+                        <span class="flex min-w-0 flex-col">
+                            <span class="truncate text-[13.5px] font-semibold">${escapeHtml(line.ma_line)}</span>
+                            <span class="truncate text-xs text-[var(--bns-muted)]">${escapeHtml(line.ten_line)}</span>
+                        </span>
                     </label>
                 `).join('');
             }
@@ -116,6 +113,7 @@ export async function handleAssignLines(e) {
             
             setAssignedLines([...state.assignedLines, ...linesToAdd]);
             renderAssignedLinesSection();
+            onLinesChanged();
         } else {
             showToast(response.message, 'error');
         }
@@ -137,6 +135,7 @@ export function unassignLine(presetId, lineId) {
                 
                 setAssignedLines(state.assignedLines.filter(l => Number(l.line_id) !== Number(lineId)));
                 renderAssignedLinesSection();
+                onLinesChanged();
             } else {
                 showToast(response.message, 'error');
             }
@@ -212,6 +211,7 @@ export async function handleCopyPreset(e, renderPresetsTable) {
 }
 
 export function bindPresetLinesEvents(renderPresetsTable) {
+    onLinesChanged = renderPresetsTable;
     const assignLinesForm = document.getElementById('assignLinesForm');
     if (assignLinesForm) {
         assignLinesForm.addEventListener('submit', handleAssignLines);

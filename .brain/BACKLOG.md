@@ -53,9 +53,25 @@
 - [ ] (nit) `date_default_timezone_set` thừa trong navbar — views/partials/navbar.php · F-018 · 2026-11-26
 - [ ] (ops) Chụp lại `tests/smoke/baseline-auth.json` (body asset/HTML đổi): `php tools/smoke.php --cookie=<HTSSOSESSID> --update` — người dùng chạy · F-018 · 2026-11-26
 - [x] F-021 (đã thành spec `features/F-021-lam-lai-giao-dien-khung-chung.md`, 2026-11-27)
-- [ ] (debt) `admin.js` còn query `.admin-tab` / `[data-tab]` không phần tử nào mang (JS chết, F-021 S4 viết lại switchTab) — public/assets/js/admin.js:208,211,264 · F-019 verifier · 2026-11-27
+- [x] F-021 (debt) `admin.js` còn query `.admin-tab` / `[data-tab]` không phần tử nào mang (JS chết, F-021 S4 viết lại switchTab) — public/assets/js/admin.js:208,211,264 · F-019 verifier · 2026-11-27
 - [ ] (debt) `editor.js` xử lý `#gridFooter` nhưng không view nào có phần tử này — public/assets/js/modules/nhap/editor.js:69 · F-019 · 2026-11-27
 - [ ] (nit) Khoảng trắng cuối dòng — components/tabs.php:33 · F-019 verifier · 2026-11-27
 - [ ] (test) Thêm vào kịch bản dump: danh sách báo cáo rỗng, span PO "vượt" (`.bns-vuot`), toast, biểu đồ có dữ liệu (DB test chưa có seed cho biểu đồ) — tools/computed-style-dump.js · F-019 verifier · 2026-11-27
 - [ ] (ops) Subagent không có MCP `auggie-local` (5/5 agent báo thiếu, tự lùi về rg/Read) — xem cấu hình MCP cho subagent · F-019 · 2026-11-27
 - [ ] (ops) F-019 đổi body asset + header CSP → `baseline-auth.json` cần chụp lại (gộp với mục F-018 ở trên) · F-019 · 2026-11-27
+- [ ] (ops) Kiểm tay F-021 trên Apache thật có đăng nhập: hiệu ứng chuyển trang ở Chrome/Edge, Firefox không lỗi console (kể cả `.bns-switch`), sheet ở 360px · F-021 · 2026-11-28
+- [ ] (ops) F-021 đổi HTML `admin.php` + body CSS → chụp lại `baseline-auth.json` (gộp với mục F-018/F-019) · F-021 · 2026-11-28
+- [ ] (bug?) BOM UTF-8 trong `C:/xampp/config/admin_whitelist.php` (ngoài repo) tạo khoảng trống ~21px trên thanh trên ở admin; cần lưu lại file không BOM trên máy local và kiểm máy chủ · F-021 · 2026-11-28
+- [ ] (bug?) `huong-dan.php` tràn ngang ở 390px (scrollWidth 697) — suy đoán có từ trước F-021 (F-021 chỉ đổi `rounded-*` ở trang này), chưa đo ở HEAD — views/huong-dan.php · F-021 · 2026-11-28
+- [ ] (nit) Lần nạp đầu Lịch sử import lỗi (silent) → tbody rỗng, chỉ có toast; thêm dòng `is-empty` báo lỗi — public/assets/js/modules/admin/import-history.js:28 · F-021 verifier · 2026-11-28
+- [ ] (debt) `.bns-skeleton-row` không dùng — public/assets/css/ui.css:170,233 · F-021 verifier · 2026-11-28
+- [ ] (debt) id đưa thẳng vào `data-args` không qua `Number()` — modules/admin/{ma-hang,cong-doan,routing}.js · F-021 verifier · 2026-11-28
+- [ ] (debt) Bảng bộ mốc giờ gọi 2 GET tuần tự cho mỗi preset mỗi lần vẽ lại — public/assets/js/modules/admin/presets.js:86 · F-021 verifier · 2026-11-28
+- [ ] (debt) `legacyAliases` thiếu `#import` (có từ trước) — public/assets/js/admin.js · F-021 verifier · 2026-11-28
+- [ ] (nit) Vạch chân tab không đo lại khi đổi cỡ cửa sổ / nạp font — modules/admin/tabs-nav.js:10 · F-021 verifier · 2026-11-28
+- [ ] (nit) Icon `chevron-down` và `$bnsIcons` không còn dùng — views/partials/navbar.php · F-021 · 2026-11-28
+- [ ] (nit) Màn Mốc giờ cũ còn nhãn "Hoạt động/Tắt"; huong-dan.php:175,186-188 dùng tên nhãn cũ; `permissions.js:96` thiếu dấu cách — F-021 · 2026-11-28
+- [ ] (doc) `docs/tailwind-offline-design.md:33` còn ghi "13 dòng @import" (nay 14) · F-021 doc-writer · 2026-11-28
+- [ ] (debt) Helper icon SVG lặp ở nhiều module admin; `import.js` `renderUploadUI` return sớm; callback `preset-lines`; `rounded-*` còn trong history.js / network-monitor.js / toast.js · F-021 · 2026-11-28
+- [ ] (idea) Khác mockup chưa làm: danh sách mobile tràn mép, chevron thay icon sửa ở dòng mobile, tay kéo sắp thứ tự Routing, số công đoạn trên danh sách mã hàng, tìm Lịch sử import theo tên file, hiệu ứng đóng hộp thoại · F-021 · 2026-11-28
+- [ ] (ops) Subagent vẫn không có MCP `auggie-local` (doc-writer, implementer-high, verifier đều lùi về rg/Read) · F-021 · 2026-11-28

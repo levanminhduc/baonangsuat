@@ -1,31 +1,32 @@
 <!-- Ma Hang Modal -->
-<div id="maHangModal" class="modal hidden fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 backdrop-blur-sm" data-action="close-modal" data-target="maHangModal">
-    <div class="modal-content bg-white rounded-xl shadow-2xl w-full max-w-md p-0 overflow-hidden">
-        <div class="px-6 py-4 border-b border-gray-100 bg-gray-50 flex justify-between items-center">
-            <h2 id="maHangModalTitle" class="text-xl font-bold text-gray-800 m-0">Thêm Mã hàng mới</h2>
-            <button type="button" class="w-8 h-8 flex items-center justify-center bg-red-500 hover:bg-red-700 rounded text-white transition-colors" data-action="close-modal" data-target="maHangModal">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+<div id="maHangModal" class="bns-dialog modal hidden" data-action="close-modal" data-target="maHangModal">
+    <div class="bns-dialog-panel" role="dialog" aria-modal="true" aria-labelledby="maHangModalTitle">
+        <div class="bns-dialog-head">
+            <h2 id="maHangModalTitle" class="bns-dialog-title m-0">Thêm mã hàng mới</h2>
+            <button type="button" class="bns-button is-icon" aria-label="Đóng" title="Đóng" data-action="close-modal" data-target="maHangModal">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
         </div>
-        <form id="maHangForm" class="p-6 space-y-4">
-            <input type="hidden" id="maHangId" name="id">
-            <div class="form-group space-y-1">
-                <label for="maHangCode" class="block text-sm font-medium text-gray-700">Mã hàng</label>
-                <input type="text" id="maHangCode" name="ma_hang" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none">
-            </div>
-            <div class="form-group space-y-1">
-                <label for="tenHang" class="block text-sm font-medium text-gray-700">Tên hàng</label>
-                <input type="text" id="tenHang" name="ten_hang" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary transition-colors outline-none">
-            </div>
-            <div class="form-group hidden" id="maHangIsActiveGroup">
-                <div class="flex items-center gap-2 cursor-pointer">
-                    <input type="checkbox" id="maHangIsActive" name="is_active" checked class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary">
-                    <label for="maHangIsActive" class="text-sm font-medium text-gray-700 cursor-pointer select-none">Đang hoạt động</label>
+        <form id="maHangForm" class="flex min-h-0 flex-1 flex-col">
+            <div class="bns-dialog-body">
+                <input type="hidden" id="maHangId" name="id">
+                <div class="bns-form-field">
+                    <label for="maHangCode" class="bns-form-label">Mã hàng</label>
+                    <input type="text" id="maHangCode" name="ma_hang" required class="bns-input">
+                </div>
+                <div class="bns-form-field">
+                    <label for="tenHang" class="bns-form-label">Tên hàng</label>
+                    <input type="text" id="tenHang" name="ten_hang" required class="bns-input">
+                </div>
+                <div class="bns-dialog-row hidden" id="maHangIsActiveGroup">
+                    <label for="maHangIsActive">Đang hoạt động</label>
+                    <input type="checkbox" id="maHangIsActive" name="is_active" checked class="bns-switch">
                 </div>
             </div>
-            <div class="modal-actions flex justify-end gap-3 pt-4 border-t border-gray-100 mt-6">
-                <button type="button" class="btn px-4 py-2 rounded-lg bg-red-500 hover:bg-red-700 text-white transition-colors font-medium" data-action="close-modal" data-target="maHangModal">Hủy</button>
-                <button type="submit" class="btn btn-primary px-4 py-2 rounded-lg bg-primary hover:bg-primary-dark text-white shadow-md hover:shadow-lg transition-all font-medium">Lưu</button>
+            <div class="bns-dialog-foot">
+                <button type="button" id="maHangDeleteBtn" class="bns-button is-danger mr-auto max-sm:mr-0 hidden" data-fn="deleteMaHang">Xóa mã hàng này</button>
+                <button type="button" class="bns-button is-ghost" data-action="close-modal" data-target="maHangModal">Hủy</button>
+                <button type="submit" class="bns-button is-primary">Lưu</button>
             </div>
         </form>
     </div>

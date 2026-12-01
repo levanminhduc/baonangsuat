@@ -1,77 +1,64 @@
 <div id="bulk-createTab" class="admin-tab-content">
-    <div class="admin-panel">
-        <div class="panel-header">
-            <h2>Tạo Báo Cáo Hàng Loạt</h2>
+    <div class="bns-toolbar">
+        <p class="bns-toolbar-sub m-0">Tạo cùng một báo cáo cho nhiều LINE trong một lần.</p>
+    </div>
+
+    <form id="bulkCreateForm" class="rounded-sm border border-(--bns-border) bg-white">
+        <div class="grid grid-cols-3 gap-4 p-5 max-lg:grid-cols-2 max-sm:grid-cols-1">
+            <div class="bns-form-field">
+                <label for="bulkDate" class="bns-form-label">Ngày</label>
+                <input type="date" id="bulkDate" name="ngay" required class="bns-input">
+            </div>
+            <div class="bns-form-field">
+                <label for="bulkCa" class="bns-form-label">Ca</label>
+                <select id="bulkCa" name="ca_id" required class="bns-select">
+                    <option value="">-- Chọn Ca --</option>
+                </select>
+            </div>
+            <div class="bns-form-field">
+                <label for="bulkMaHang" class="bns-form-label">Mã hàng</label>
+                <select id="bulkMaHang" name="ma_hang_id" required class="bns-select">
+                    <option value="">-- Chọn Mã hàng --</option>
+                </select>
+            </div>
+            <div class="bns-form-field">
+                <label for="bulkCtns" class="bns-form-label">Chỉ tiêu năng suất (CTNS)</label>
+                <input type="number" id="bulkCtns" name="ctns" min="0" value="0" class="bns-input">
+            </div>
+            <div class="bns-form-field">
+                <label for="bulkSoLaoDong" class="bns-form-label">Số lao động</label>
+                <input type="number" id="bulkSoLaoDong" name="so_lao_dong" min="0" value="0" class="bns-input">
+            </div>
         </div>
-        <div class="p-6">
-            <form id="bulkCreateForm" class="space-y-6">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <div class="form-group space-y-1">
-                        <label for="bulkDate" class="block text-sm font-medium text-gray-700">Ngày</label>
-                        <input type="date" id="bulkDate" name="ngay" required class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none">
-                    </div>
-                    <div class="form-group space-y-1">
-                        <label for="bulkCa" class="block text-sm font-medium text-gray-700">Ca</label>
-                        <select id="bulkCa" name="ca_id" required class="custom-select w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none bg-white">
-                            <option value="">-- Chọn Ca --</option>
-                        </select>
-                    </div>
-                    <div class="form-group space-y-1">
-                        <label for="bulkMaHang" class="block text-sm font-medium text-gray-700">Mã hàng</label>
-                        <select id="bulkMaHang" name="ma_hang_id" required class="custom-select w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none bg-white">
-                            <option value="">-- Chọn Mã hàng --</option>
-                        </select>
-                    </div>
-                    <div class="form-group space-y-1">
-                        <label for="bulkCtns" class="block text-sm font-medium text-gray-700">Chỉ tiêu năng suất (CTNS)</label>
-                        <input type="number" id="bulkCtns" name="ctns" min="0" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none">
-                    </div>
-                    <div class="form-group space-y-1">
-                        <label for="bulkSoLaoDong" class="block text-sm font-medium text-gray-700">Số lao động (LĐ)</label>
-                        <input type="number" id="bulkSoLaoDong" name="so_lao_dong" min="0" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary outline-none">
-                    </div>
-                </div>
 
-                <div class="form-group space-y-2">
-                    <label class="block text-sm font-medium text-gray-700">Chọn LINE áp dụng</label>
-                    <div class="p-4 border border-gray-200 rounded-lg bg-gray-50 max-h-60 overflow-y-auto">
-                        <div class="flex items-center gap-2 mb-3 pb-2 border-b border-gray-200">
-                            <input type="checkbox" id="bulkSelectAllLines" class="w-4 h-4 text-primary border-gray-300 rounded focus:ring-primary">
-                            <label for="bulkSelectAllLines" class="text-sm font-semibold text-gray-700 cursor-pointer">Chọn tất cả</label>
-                        </div>
-                        <div id="bulkLinesContainer" class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                            <!-- Checkboxes render via JS -->
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="form-group">
-                    <div class="flex items-center gap-2 cursor-pointer">
-                        <input type="checkbox" id="bulkSkipExisting" name="skip_existing" checked class="w-5 h-5 text-primary border-gray-300 rounded focus:ring-primary">
-                        <label for="bulkSkipExisting" class="text-sm font-medium text-gray-700 cursor-pointer select-none">Bỏ qua nếu đã tồn tại (không báo lỗi)</label>
-                    </div>
-                </div>
+        <div class="flex h-11 items-center gap-2.5 border-y border-(--bns-border) px-5">
+            <input type="checkbox" id="bulkSelectAllLines" class="bns-check">
+            <label for="bulkSelectAllLines" class="flex-1 cursor-pointer text-[13.5px] font-medium">Chọn tất cả LINE đang dùng</label>
+            <span id="bulkPickedCount" class="text-[13px] text-(--bns-muted)">Đã chọn 0 trên 0</span>
+        </div>
+        <div id="bulkLinesContainer" class="grid max-h-72 grid-cols-4 overflow-y-auto px-5 py-2 max-lg:grid-cols-2 max-sm:grid-cols-1"></div>
 
-                <div class="flex justify-end pt-4">
-                    <button type="submit" id="btnBulkCreate" class="btn btn-primary px-6 py-2.5 rounded-lg bg-primary hover:bg-primary-dark text-white shadow-md hover:shadow-lg transition-all font-medium flex items-center gap-2">
-                        <span>Tạo báo cáo hàng loạt</span>
-                    </button>
-                </div>
-            </form>
+        <div class="flex items-center gap-3 border-t border-(--bns-border) px-5 py-3 max-sm:flex-col max-sm:items-stretch">
+            <label class="flex flex-1 cursor-pointer items-center gap-2.5 text-[13px] text-(--bns-muted)">
+                <input type="checkbox" id="bulkSkipExisting" name="skip_existing" checked class="bns-check">
+                Bỏ qua LINE đã có báo cáo trùng (không báo lỗi)
+            </label>
+            <button type="submit" id="btnBulkCreate" class="bns-button is-primary">
+                <span id="bulkSubmitText">Tạo báo cáo</span>
+            </button>
+        </div>
+    </form>
 
-            <!-- Results Area -->
-            <div id="bulkResultArea" class="hidden mt-6 p-4 rounded-lg border">
-                <h3 class="text-lg font-semibold mb-2" id="bulkResultTitle">Kết quả</h3>
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="bg-green-50 p-3 rounded border border-green-200">
-                        <span class="text-green-700 font-medium">Đã tạo thành công:</span>
-                        <span id="bulkCountCreated" class="font-bold text-green-800 text-lg ml-1">0</span>
-                    </div>
-                    <div class="bg-yellow-50 p-3 rounded border border-yellow-200">
-                        <span class="text-yellow-700 font-medium">Đã bỏ qua (tồn tại):</span>
-                        <span id="bulkCountSkipped" class="font-bold text-yellow-800 text-lg ml-1">0</span>
-                    </div>
-                </div>
+    <div id="bulkResultArea" class="hidden mt-4 rounded-sm border border-(--bns-border) bg-white p-5">
+        <h3 class="m-0 mb-3 text-[15px] font-semibold" id="bulkResultTitle">Kết quả</h3>
+        <div class="grid grid-cols-2 gap-4 max-sm:grid-cols-1">
+            <div class="flex items-center justify-between gap-3 border-b border-(--bns-border) pb-2">
+                <span class="bns-status is-on">Đã tạo thành công</span>
+                <span id="bulkCountCreated" class="text-lg font-semibold">0</span>
+            </div>
+            <div class="flex items-center justify-between gap-3 border-b border-(--bns-border) pb-2">
+                <span class="bns-status is-warn">Đã bỏ qua (đã tồn tại)</span>
+                <span id="bulkCountSkipped" class="text-lg font-semibold">0</span>
             </div>
         </div>
     </div>

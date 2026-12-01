@@ -61,6 +61,13 @@ export function renderPermissionsTable() {
         );
     }
     
+    document.getElementById('permissionsFoot').textContent = `${filteredUsers.length} trên ${state.users.length} người dùng`;
+
+    if (filteredUsers.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="is-empty">Không có người dùng phù hợp</td></tr>';
+        return;
+    }
+
     tbody.innerHTML = filteredUsers.map(u => {
         const userPerms = state.usersPermissions.find(up => up.userId == u.id);
         const hasHistoryPerm = userPerms ? userPerms.permissions.includes('can_view_history') : false;
@@ -69,47 +76,24 @@ export function renderPermissionsTable() {
         const hasImportPerm = userPerms ? userPerms.permissions.includes('import_ma_hang_cong_doan') : false;
         const isAdmin = u.role === 'admin';
         
+        const switchCell = (label, fn, on) => `
+            <td class="is-center" data-label="${label}">
+                <input type="checkbox" class="bns-switch"
+                    ${on || isAdmin ? 'checked' : ''}
+                    ${isAdmin ? 'disabled' : ''}
+                    aria-label="${label} - ${escapeHtml(u.name)}"
+                    data-change-fn="${fn}" data-args="[${Number(u.id)}]">
+            </td>`;
+
         return `
         <tr>
-            <td>${escapeHtml(u.name)}</td>
-            <td>${escapeHtml(u.ho_ten || '-')}</td>
-            <td><span class="status-badge ${isAdmin ? 'status-approved' : 'status-draft'}">${escapeHtml(u.role)}</span></td>
-            <td>
-                <label class="switch">
-                    <input type="checkbox"
-                        ${hasHistoryPerm || isAdmin ? 'checked' : ''}
-                        ${isAdmin ? 'disabled' : ''}
-                        data-change-fn="toggleHistoryPermission" data-args="[${u.id}]">
-                    <span class="slider round ${isAdmin ? 'disabled' : ''}"></span>
-                </label>
-            </td>
-            <td>
-                <label class="switch">
-                    <input type="checkbox"
-                        ${hasCreateReportPerm || isAdmin ? 'checked' : ''}
-                        ${isAdmin ? 'disabled' : ''}
-                        data-change-fn="toggleCreateReportPermission" data-args="[${u.id}]">
-                    <span class="slider round ${isAdmin ? 'disabled' : ''}"></span>
-                </label>
-            </td>
-            <td>
-                <label class="switch">
-                    <input type="checkbox"
-                        ${hasCreateReportAnyLinePerm || isAdmin ? 'checked' : ''}
-                        ${isAdmin ? 'disabled' : ''}
-                        data-change-fn="toggleCreateReportAnyLinePermission" data-args="[${u.id}]">
-                    <span class="slider round ${isAdmin ? 'disabled' : ''}"></span>
-                </label>
-            </td>
-            <td>
-                <label class="switch">
-                    <input type="checkbox"
-                        ${hasImportPerm || isAdmin ? 'checked' : ''}
-                        ${isAdmin ? 'disabled' : ''}
-                        data-change-fn="toggleImportPermission" data-args="[${u.id}]">
-                    <span class="slider round ${isAdmin ? 'disabled' : ''}"></span>
-                </label>
-            </td>
+            <td class="is-sub" data-label="Mã NV">${escapeHtml(u.name)}</td>
+            <td class="is-title max-sm:-order-1">${escapeHtml(u.ho_ten || '-')}</td>
+            <td class="is-side">${escapeHtml(u.role)}</td>
+            ${switchCell('Xem lịch sử', 'toggleHistoryPermission', hasHistoryPerm)}
+            ${switchCell('Tạo báo cáo', 'toggleCreateReportPermission', hasCreateReportPerm)}
+            ${switchCell('Tạo cho mọi LINE', 'toggleCreateReportAnyLinePermission', hasCreateReportAnyLinePerm)}
+            ${switchCell('Import','toggleImportPermission', hasImportPerm)}
         </tr>
     `}).join('');
 }

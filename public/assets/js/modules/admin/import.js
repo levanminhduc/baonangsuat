@@ -1,6 +1,7 @@
 import { api, apiUpload } from '../api.js';
 import { renderPreview } from './import-preview.js';
-import { showToast, showLoading, hideLoading, showConfirmModal, closeModal } from '../utils.js';
+import { formatDateTime, importSummary, statusMeta } from './import-history-render.js';
+import { showToast, showLoading, hideLoading, showConfirmModal, closeModal, escapeHtml } from '../utils.js';
 
 let previewData = null;
 let uploadedFileName = '';
@@ -181,31 +182,63 @@ function renderImportResult(response) {
     resultSection.classList.remove('hidden');
     
     const stats = response.stats || {};
-    resultStats.innerHTML = `
-        <div class="bg-white p-4 rounded-lg border border-gray-200 text-center">
-            <div class="text-3xl font-bold text-success mb-1">${stats.ma_hang_created || 0}</div>
-            <div class="text-sm text-gray-500 font-medium">Mã hàng mới</div>
-        </div>
-        <div class="bg-white p-4 rounded-lg border border-gray-200 text-center">
-            <div class="text-3xl font-bold text-primary mb-1">${stats.ma_hang_updated || 0}</div>
-            <div class="text-sm text-gray-500 font-medium">Mã hàng cập nhật</div>
-        </div>
-        <div class="bg-white p-4 rounded-lg border border-gray-200 text-center">
-            <div class="text-3xl font-bold text-success mb-1">${stats.cong_doan_created || 0}</div>
-            <div class="text-sm text-gray-500 font-medium">Công đoạn mới</div>
-        </div>
-        <div class="bg-white p-4 rounded-lg border border-gray-200 text-center">
-            <div class="text-3xl font-bold text-primary mb-1">${stats.routing_created || 0}</div>
-            <div class="text-sm text-gray-500 font-medium">Routing mới</div>
+    const cell = (value, label, tone) => `
+        <div class="rounded-sm border border-(--bns-border) bg-white p-4 text-center">
+            <div class="text-2xl font-semibold ${tone}">${Number(value) || 0}</div>
+            <div class="text-[13px] text-(--bns-muted)">${label}</div>
         </div>
     `;
-    
+    resultStats.innerHTML = [
+        cell(stats.ma_hang_created, 'Mã hàng mới', 'text-success'),
+        cell(stats.ma_hang_updated, 'Mã hàng cập nhật', 'text-primary'),
+        cell(stats.cong_doan_created, 'Công đoạn mới', 'text-success'),
+        cell(stats.routing_created, 'Routing mới', 'text-primary')
+    ].join('');
+
+    loadRecentImports();
     resetState();
 }
 
 function handleCancel() {
     resetState();
     renderUploadUI();
+}
+
+function recentRow(item) {
+    const time = formatDateTime(item.import_luc);
+    const meta = statusMeta(item.trang_thai);
+    return `
+        <div class="flex h-16 items-center gap-3 border-b border-(--bns-border) px-4 last:border-0">
+            <span class="bns-status ${meta.cls}" title="${escapeHtml(meta.text)}"></span>
+            <div class="flex min-w-0 flex-1 flex-col">
+                <span class="truncate text-[13.5px] font-medium" title="${escapeHtml(item.ten_file)}">${escapeHtml(item.ten_file)}</span>
+                <span class="text-xs text-(--bns-muted)">${escapeHtml(importSummary(item))}</span>
+            </div>
+            <span class="text-xs text-(--bns-muted)">${escapeHtml(time.date)} ${escapeHtml(time.time)}</span>
+        </div>
+    `;
+}
+
+async function loadRecentImports() {
+    const panel = document.getElementById('importRecentPanel');
+    const list = document.getElementById('importRecentList');
+    if (!panel || !list) return;
+
+    try {
+        const response = await api('GET', '/import-history?page=1&page_size=4');
+        if (!response.success) {
+            panel.classList.add('hidden');
+            return;
+        }
+        const items = response.data || [];
+        list.innerHTML = items.length > 0
+            ? items.map(recentRow).join('')
+            : '<p class="m-0 px-4 py-6 text-center text-[13px] text-(--bns-muted)">Chưa có lần import nào</p>';
+        panel.classList.remove('hidden');
+    } catch (error) {
+        console.error('Load recent imports error:', error);
+        panel.classList.add('hidden');
+    }
 }
 
 function bindEvents() {
@@ -222,17 +255,17 @@ function bindEvents() {
         
         uploadZone.addEventListener('dragover', (e) => {
             e.preventDefault();
-            uploadZone.classList.add('border-primary', 'bg-gray-100');
+            uploadZone.classList.add('border-primary', 'bg-(--bns-hover)');
         });
         
         uploadZone.addEventListener('dragleave', (e) => {
             e.preventDefault();
-            uploadZone.classList.remove('border-primary', 'bg-gray-100');
+            uploadZone.classList.remove('border-primary', 'bg-(--bns-hover)');
         });
         
         uploadZone.addEventListener('drop', (e) => {
             e.preventDefault();
-            uploadZone.classList.remove('border-primary', 'bg-gray-100');
+            uploadZone.classList.remove('border-primary', 'bg-(--bns-hover)');
             const files = e.dataTransfer.files;
             if (files.length > 0) {
                 handleFileSelect(files[0]);
@@ -263,4 +296,5 @@ function bindEvents() {
 
 export function init() {
     bindEvents();
+    loadRecentImports();
 }

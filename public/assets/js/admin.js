@@ -1,9 +1,9 @@
 import { Router } from './modules/router.js';
-import { api } from './modules/api.js';
-import { closeModal, showLoading, hideLoading, showToast } from './modules/utils.js';
+import { closeModal, showToast } from './modules/utils.js';
 import { getState, setAdminRouter } from './modules/admin/state.js';
 import { runAction } from './modules/admin/actions.js';
 import { setActiveNav } from './modules/nav.js';
+import { showTabGroup, playTabEnter, showSkeleton, clearSkeleton } from './modules/admin/tabs-nav.js';
 
 // Module Configuration
 const modules = {
@@ -124,7 +124,7 @@ const modules = {
         loaded: false,
         init: async (m) => {
             m.init();
-            await m.loadImportHistory();
+            await m.loadImportHistory(1, true);
         }
     }
 };
@@ -137,30 +137,32 @@ async function loadModule(name) {
 
     const moduleConfig = modules[name];
     if (moduleConfig.loaded) return moduleConfig.instance;
+    if (moduleConfig.pending) return moduleConfig.pending;
 
-    // Load dependencies first
-    if (moduleConfig.deps && moduleConfig.deps.length > 0) {
-        for (const dep of moduleConfig.deps) {
-            await loadModule(dep);
+    moduleConfig.pending = (async () => {
+        try {
+            for (const dep of moduleConfig.deps || []) {
+                await loadModule(dep);
+            }
+
+            const module = await import(moduleConfig.path);
+            moduleConfig.instance = module;
+
+            if (moduleConfig.init) {
+                await moduleConfig.init(module);
+            }
+
+            moduleConfig.loaded = true;
+            return module;
+        } catch (error) {
+            console.error(`Error loading module ${name}:`, error);
+            throw error;
+        } finally {
+            moduleConfig.pending = null;
         }
-    }
+    })();
 
-    try {
-        // Dynamic import
-        const module = await import(moduleConfig.path);
-        moduleConfig.instance = module;
-        
-        // Initialize
-        if (moduleConfig.init) {
-            await moduleConfig.init(module);
-        }
-
-        moduleConfig.loaded = true;
-        return module;
-    } catch (error) {
-        console.error(`Error loading module ${name}:`, error);
-        throw error;
-    }
+    return moduleConfig.pending;
 }
 
 function initRouter() {
@@ -197,24 +199,19 @@ function initRouter() {
 }
 
 async function switchTab(tabName, updateHistory = true) {
-    // Show loading immediately
-    showLoading();
+    const tabContent = document.getElementById(`${tabName}Tab`);
+    document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.remove('active', 'is-entering'));
+    if (tabContent) tabContent.classList.add('active');
+    playTabEnter(tabContent);
+
+    const group = showTabGroup(tabName);
+    if (group) setActiveNav('admin:' + group, true);
+
+    const pending = modules[tabName] && !modules[tabName].loaded;
+    if (pending) showSkeleton(tabName);
 
     try {
-        // Load the module and its dependencies
         await loadModule(tabName);
-
-        // Update UI
-        document.querySelectorAll('.admin-tab').forEach(t => t.classList.remove('active'));
-        document.querySelectorAll('.admin-tab-content').forEach(c => c.classList.remove('active'));
-        
-        const tabBtn = document.querySelector(`[data-tab="${tabName}"]`);
-        const tabContent = document.getElementById(`${tabName}Tab`);
-        
-        if (tabBtn) tabBtn.classList.add('active');
-        if (tabContent) tabContent.classList.add('active');
-        // Sidebar: đánh dấu màn đang xem, đổi tiêu đề thanh trên
-        setActiveNav('admin:' + tabName, true);
 
         if (updateHistory) {
             history.pushState(null, null, `#${tabName}`);
@@ -225,7 +222,7 @@ async function switchTab(tabName, updateHistory = true) {
         showToast('Lỗi tải dữ liệu. Vui lòng thử lại.', 'error');
         console.error(error);
     } finally {
-        hideLoading();
+        clearSkeleton(tabName);
     }
 }
 
@@ -259,19 +256,6 @@ function bindGlobalEvents() {
     document.addEventListener('change', (e) => {
         const fnEl = e.target.closest('[data-change-fn]');
         if (fnEl) callDataFn(fnEl.dataset.changeFn, fnEl.dataset.args, fnEl.checked);
-    });
-
-    document.querySelectorAll('.admin-tab').forEach(tab => {
-        tab.addEventListener('click', (e) => {
-            e.preventDefault();
-            const tabName = tab.dataset.tab;
-            const state = getState();
-            if (state.adminRouter) {
-                state.adminRouter.navigate('/' + tabName);
-            } else {
-                switchTab(tabName);
-            }
-        });
     });
 }
 
